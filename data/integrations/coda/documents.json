@@ -1,0 +1,155 @@
+[
+  {
+    "id": "doc_sprint_2025_w20",
+    "title": "Sprint Planning - Week 20 (May 12-16)",
+    "folder": "Engineering/Sprints",
+    "createdAt": "2025-05-12T08:00:00Z",
+    "updatedAt": "2025-05-15T17:30:00Z",
+    "createdBy": "emily_pm",
+    "collaborators": ["garrytan", "marcusj", "sarahchen", "HrsPythonix"],
+    "url": "https://coda.io/d/ai-pm-workspace/_dXyz123/Sprint-W20",
+    "content": {
+      "sprintGoal": "Ship multi-repo support + improve assignment accuracy to >85%",
+      "capacity": {
+        "total": 40,
+        "allocated": 36,
+        "buffer": 4
+      },
+      "keyResults": [
+        "Multi-repo ingestion pipeline handles 10+ repos without OOM",
+        "Assignment accuracy measured via team feedback reaches 85%",
+        "Knowledge graph renders 2000+ nodes at 60fps"
+      ],
+      "risks": [
+        "Bedrock rate limits during concurrent sprint generation",
+        "ZeroEntropy API stability for large batch embeddings",
+        "D3.js performance with dense graph topologies"
+      ]
+    }
+  },
+  {
+    "id": "doc_architecture_decision",
+    "title": "ADR-007: Knowledge Graph Storage Backend",
+    "folder": "Engineering/Architecture Decisions",
+    "createdAt": "2025-05-08T10:00:00Z",
+    "updatedAt": "2025-05-11T14:20:00Z",
+    "createdBy": "garrytan",
+    "collaborators": ["alexkim", "HrsPythonix"],
+    "url": "https://coda.io/d/ai-pm-workspace/_dXyz123/ADR-007",
+    "content": {
+      "status": "Accepted",
+      "context": "We need a storage backend for the knowledge graph that supports: wikilink resolution, full-text search, vector similarity, and multi-tenancy (per-repo isolation).",
+      "decision": "Use GBrain with PGLite for embedded single-node deployments. Filesystem-based page storage with in-memory link index. Vector search via ZeroEntropy API (remote) with local ivfflat fallback.",
+      "consequences": [
+        "No external Postgres dependency for dev/demo",
+        "ZeroEntropy dependency for production-quality embeddings",
+        "Max ~10K pages per brain before PGLite performance degrades",
+        "Easy migration path to Supabase for production scale"
+      ]
+    }
+  },
+  {
+    "id": "doc_product_requirements",
+    "title": "PRD: Intelligent Ticket Auto-Routing",
+    "folder": "Product/PRDs",
+    "createdAt": "2025-05-06T09:00:00Z",
+    "updatedAt": "2025-05-14T16:00:00Z",
+    "createdBy": "emily_pm",
+    "collaborators": ["garrytan", "priyad", "sarahchen"],
+    "url": "https://coda.io/d/ai-pm-workspace/_dXyz123/PRD-AutoRoute",
+    "content": {
+      "problem": "Manual ticket assignment is slow, often wrong, and doesn't scale. Engineers waste time on tickets outside their expertise. New team members get under-assigned because managers don't know their capabilities yet.",
+      "solution": "Build an expertise inference engine that analyzes git history (PRs, commits, code changes) to build contributor profiles. Match incoming tickets against these profiles using keyword overlap + semantic similarity. Provide transparent reasoning citing specific evidence.",
+      "successMetrics": [
+        "Assignment accuracy >85% (validated by assignee within 24h)",
+        "Time-to-assign reduced from avg 4h to <30s",
+        "New contributor first-assignment within 48h of first merged PR"
+      ],
+      "requirements": [
+        { "id": "R1", "priority": "P0", "description": "Infer expertise from PR titles, descriptions, and file paths" },
+        { "id": "R2", "priority": "P0", "description": "Score contributors against ticket text and return ranked matches" },
+        { "id": "R3", "priority": "P1", "description": "Provide human-readable reasoning citing specific PRs as evidence" },
+        { "id": "R4", "priority": "P1", "description": "Support manual override with feedback loop to improve future matches" },
+        { "id": "R5", "priority": "P2", "description": "Factor in team capacity / current workload" }
+      ]
+    }
+  },
+  {
+    "id": "doc_retro_w19",
+    "title": "Sprint Retro - Week 19",
+    "folder": "Engineering/Retros",
+    "createdAt": "2025-05-09T15:00:00Z",
+    "updatedAt": "2025-05-09T16:30:00Z",
+    "createdBy": "emily_pm",
+    "collaborators": ["garrytan", "marcusj", "sarahchen", "HrsPythonix", "alexkim", "priyad"],
+    "url": "https://coda.io/d/ai-pm-workspace/_dXyz123/Retro-W19",
+    "content": {
+      "wentWell": [
+        "Knowledge graph MVP shipped on time",
+        "D3.js migration from Three.js was smooth",
+        "Auto-routing prototype showed 72% accuracy on test set"
+      ],
+      "improvements": [
+        "Bedrock timeouts need better error handling",
+        "Sprint generation prompt needs few-shot examples for better ticket quality",
+        "Need staging environment — testing in prod is risky"
+      ],
+      "actionItems": [
+        { "owner": "marcusj", "item": "Add exponential backoff for Bedrock calls", "status": "done" },
+        { "owner": "garrytan", "item": "Add few-shot examples to sprint gen prompt", "status": "in-progress" },
+        { "owner": "alexkim", "item": "Set up staging env with smaller test repos", "status": "todo" }
+      ]
+    }
+  },
+  {
+    "id": "doc_onboarding",
+    "title": "Engineering Onboarding Guide",
+    "folder": "Engineering/Docs",
+    "createdAt": "2025-04-20T10:00:00Z",
+    "updatedAt": "2025-05-13T11:00:00Z",
+    "createdBy": "garrytan",
+    "collaborators": ["marcusj"],
+    "url": "https://coda.io/d/ai-pm-workspace/_dXyz123/Onboarding",
+    "content": {
+      "overview": "AI PM is a hackathon project that combines GitHub data ingestion, knowledge graphs, and LLMs to automate project management.",
+      "setupSteps": [
+        "Install Bun v1.1+",
+        "Install GBrain globally: bun install -g gbrain",
+        "Clone repo and run bun install in root and frontend/",
+        "Copy .env.example to .env and fill credentials",
+        "Initialize GBrain: GBRAIN_HOME=$(pwd)/.gbrain-data gbrain init --pglite",
+        "Ingest a test repo: bun run scripts/ingest.ts garrytan/gbrain",
+        "Start server: bun run server"
+      ],
+      "keyArchitecture": {
+        "dataFlow": "GitHub API → Ingestor → Markdown Pages → Link Injection → GBrain Knowledge Graph → Bedrock LLM → Sprint Tickets",
+        "frontendStack": "React 18 + Vite + TailwindCSS + D3.js",
+        "backendStack": "Bun + Hono + GBrain CLI + AWS Bedrock SDK"
+      }
+    }
+  },
+  {
+    "id": "doc_meeting_notes_design_review",
+    "title": "Design Review: Ticket Detail Panel",
+    "folder": "Product/Meeting Notes",
+    "createdAt": "2025-05-11T14:00:00Z",
+    "updatedAt": "2025-05-11T15:00:00Z",
+    "createdBy": "sarahchen",
+    "collaborators": ["priyad", "emily_pm"],
+    "url": "https://coda.io/d/ai-pm-workspace/_dXyz123/Design-Review-Ticket",
+    "content": {
+      "decisions": [
+        "Slide-over panel instead of modal (keeps board visible for context)",
+        "Two reasoning sections: 'Why this ticket?' and 'Why this assignee?'",
+        "Evidence section shows recent PRs with GitHub links",
+        "Three export buttons at bottom: Claude Code, Cursor, Codex (demo only for now)",
+        "Agent prompt displayed in monospace with copy button"
+      ],
+      "deferredItems": [
+        "Confidence score badge (needs backend scoring normalization)",
+        "Alternative assignee suggestions (dropdown with top 3)",
+        "Inline feedback thumbs up/down for assignment quality"
+      ]
+    }
+  }
+]

@@ -1,0 +1,81 @@
+[
+  {
+    "id": "thread_001",
+    "channel": "C04QZHN3E7K",
+    "channelName": "eng-general",
+    "parentMessageId": "msg_001",
+    "messages": [
+      {
+        "user": "HrsPythonix",
+        "timestamp": "2025-05-12T09:22:00Z",
+        "text": "I saw this too — the PGLite query planner is doing a seq scan instead of using the ivfflat index."
+      },
+      {
+        "user": "garrytan",
+        "timestamp": "2025-05-12T09:28:00Z",
+        "text": "Good catch. Running ANALYZE now. Also bumping probes from 10 to 20 for better recall."
+      },
+      {
+        "user": "alexkim",
+        "timestamp": "2025-05-12T09:35:00Z",
+        "text": "Confirmed — latency dropped from 1200ms back to ~80ms after ANALYZE. We should add this to the post-migration checklist."
+      },
+      {
+        "user": "garrytan",
+        "timestamp": "2025-05-12T09:40:00Z",
+        "text": "Done. Added to the doctor command too — it'll flag stale stats automatically now."
+      }
+    ]
+  },
+  {
+    "id": "thread_002",
+    "channel": "C05SMXZ6Q9A",
+    "channelName": "backend-infra",
+    "parentMessageId": "msg_004",
+    "messages": [
+      {
+        "user": "garrytan",
+        "timestamp": "2025-05-12T11:45:00Z",
+        "text": "Queue would be overkill for now. Backoff + retry should handle it. We're only hitting limits during bulk sprint gen."
+      },
+      {
+        "user": "marcusj",
+        "timestamp": "2025-05-12T11:52:00Z",
+        "text": "Agreed. I'll cap concurrent Bedrock calls at 3 and add 2^n backoff with 500ms base. Max retry: 5."
+      },
+      {
+        "user": "priyad",
+        "timestamp": "2025-05-12T12:00:00Z",
+        "text": "Can we surface the retry status in the SSE stream? Users just see a spinner with no feedback right now."
+      },
+      {
+        "user": "marcusj",
+        "timestamp": "2025-05-12T12:10:00Z",
+        "text": "Good idea. I'll emit a `retry` event with attempt count so the frontend can show 'Generating... (attempt 2/5)'"
+      }
+    ]
+  },
+  {
+    "id": "thread_003",
+    "channel": "C06TNXY7R1B",
+    "channelName": "incident-response",
+    "parentMessageId": "msg_005",
+    "messages": [
+      {
+        "user": "HrsPythonix",
+        "timestamp": "2025-05-13T02:30:00Z",
+        "text": "Workaround for now: chunk pages into batches of 200 before link resolution. I have a PR ready."
+      },
+      {
+        "user": "garrytan",
+        "timestamp": "2025-05-13T02:45:00Z",
+        "text": "Ship it. We'll do the proper trie-based resolver in v0.33. For now batching gets us from O(n²) to O(n·k) where k=200."
+      },
+      {
+        "user": "alexkim",
+        "timestamp": "2025-05-13T03:00:00Z",
+        "text": "Deployed the fix. Tested with gaussian-splatting repo (847 pages) — resolves in 3.2s vs timeout before. Marking incident resolved."
+      }
+    ]
+  }
+]

@@ -1,0 +1,51 @@
+[
+  {
+    "id": "table_sprint_backlog",
+    "docId": "doc_sprint_2025_w20",
+    "title": "Sprint Backlog",
+    "columns": ["Ticket", "Priority", "Assignee", "Status", "Points", "Labels"],
+    "rowCount": 18,
+    "rows": [
+      { "Ticket": "Multi-repo namespace isolation", "Priority": "P0", "Assignee": "garrytan", "Status": "Done", "Points": 5, "Labels": ["backend", "architecture"] },
+      { "Ticket": "D3 viewport culling for large graphs", "Priority": "P1", "Assignee": "sarahchen", "Status": "In Progress", "Points": 3, "Labels": ["frontend", "performance"] },
+      { "Ticket": "Bedrock retry with exponential backoff", "Priority": "P0", "Assignee": "marcusj", "Status": "Done", "Points": 2, "Labels": ["backend", "reliability"] },
+      { "Ticket": "Contributor expertise inference pipeline", "Priority": "P0", "Assignee": "HrsPythonix", "Status": "Done", "Points": 5, "Labels": ["ml", "backend"] },
+      { "Ticket": "Ticket detail slide-over redesign", "Priority": "P1", "Assignee": "priyad", "Status": "Review", "Points": 3, "Labels": ["frontend", "ux"] },
+      { "Ticket": "ZeroEntropy fallback for offline mode", "Priority": "P2", "Assignee": "alexkim", "Status": "Backlog", "Points": 5, "Labels": ["backend", "embeddings"] },
+      { "Ticket": "Auto-route confidence scoring", "Priority": "P1", "Assignee": "HrsPythonix", "Status": "In Progress", "Points": 3, "Labels": ["ml", "backend"] },
+      { "Ticket": "Coda integration for context enrichment", "Priority": "P2", "Assignee": "alexkim", "Status": "Done", "Points": 3, "Labels": ["integrations"] }
+    ]
+  },
+  {
+    "id": "table_team_capacity",
+    "docId": "doc_sprint_2025_w20",
+    "title": "Team Capacity",
+    "columns": ["Name", "Role", "Available Points", "Allocated", "Timezone"],
+    "rowCount": 6,
+    "rows": [
+      { "Name": "garrytan", "Role": "Tech Lead", "Available Points": 8, "Allocated": 7, "Timezone": "PST" },
+      { "Name": "sarahchen", "Role": "Frontend", "Available Points": 6, "Allocated": 6, "Timezone": "PST" },
+      { "Name": "marcusj", "Role": "Backend/Infra", "Available Points": 7, "Allocated": 5, "Timezone": "EST" },
+      { "Name": "HrsPythonix", "Role": "ML/Backend", "Available Points": 8, "Allocated": 8, "Timezone": "IST" },
+      { "Name": "alexkim", "Role": "Full Stack", "Available Points": 7, "Allocated": 8, "Timezone": "PST" },
+      { "Name": "priyad", "Role": "Frontend/UX", "Available Points": 6, "Allocated": 3, "Timezone": "EST" }
+    ]
+  },
+  {
+    "id": "table_feature_roadmap",
+    "docId": "doc_product_requirements",
+    "title": "Feature Roadmap",
+    "columns": ["Feature", "Phase", "Target Date", "Owner", "Status"],
+    "rowCount": 8,
+    "rows": [
+      { "Feature": "GitHub repo ingestion", "Phase": "MVP", "Target Date": "2025-05-01", "Owner": "garrytan", "Status": "Shipped" },
+      { "Feature": "Knowledge graph visualization", "Phase": "MVP", "Target Date": "2025-05-05", "Owner": "sarahchen", "Status": "Shipped" },
+      { "Feature": "LLM sprint generation", "Phase": "MVP", "Target Date": "2025-05-08", "Owner": "marcusj", "Status": "Shipped" },
+      { "Feature": "Auto-routing with evidence", "Phase": "V1", "Target Date": "2025-05-14", "Owner": "HrsPythonix", "Status": "Shipped" },
+      { "Feature": "Multi-repo support", "Phase": "V1", "Target Date": "2025-05-16", "Owner": "garrytan", "Status": "Shipped" },
+      { "Feature": "Slack context integration", "Phase": "V2", "Target Date": "2025-05-20", "Owner": "alexkim", "Status": "In Progress" },
+      { "Feature": "Coda doc sync", "Phase": "V2", "Target Date": "2025-05-22", "Owner": "alexkim", "Status": "In Progress" },
+      { "Feature": "Capacity-aware assignment", "Phase": "V2", "Target Date": "2025-05-28", "Owner": "HrsPythonix", "Status": "Planned" }
+    ]
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "msg_001",
+    "channel": "C04QZHN3E7K",
+    "channelName": "eng-general",
+    "user": "garrytan",
+    "timestamp": "2025-05-12T09:14:00Z",
+    "text": "Heads up: we're seeing elevated latency on the search endpoint after the v0.31 deploy. Looking into it now — might be the new embedding batch size.",
+    "threadReplies": 4,
+    "reactions": [{ "name": "eyes", "count": 6 }]
+  },
+  {
+    "id": "msg_002",
+    "channel": "C04QZHN3E7K",
+    "channelName": "eng-general",
+    "user": "HrsPythonix",
+    "timestamp": "2025-05-12T09:22:00Z",
+    "text": "I saw this too — the PGLite query planner is doing a seq scan instead of using the ivfflat index. I think we need to run ANALYZE after the migration.",
+    "threadReplies": 0,
+    "reactions": [{ "name": "+1", "count": 3 }]
+  },
+  {
+    "id": "msg_003",
+    "channel": "C05RKWT8P2N",
+    "channelName": "frontend-team",
+    "user": "sarahchen",
+    "timestamp": "2025-05-12T10:05:00Z",
+    "text": "The new graph visualization is looking great but we need to handle the case where there are 2000+ nodes. D3 force simulation gets choppy. Thinking we should implement viewport culling.",
+    "threadReplies": 7,
+    "reactions": [{ "name": "brain", "count": 2 }]
+  },
+  {
+    "id": "msg_004",
+    "channel": "C05SMXZ6Q9A",
+    "channelName": "backend-infra",
+    "user": "marcusj",
+    "timestamp": "2025-05-12T11:30:00Z",
+    "text": "Bedrock throttling us again. We hit the invoke model rate limit during sprint gen. I'm implementing exponential backoff with jitter. Should we also add a queue?",
+    "threadReplies": 12,
+    "reactions": [{ "name": "rotating_light", "count": 4 }]
+  },
+  {
+    "id": "msg_005",
+    "channel": "C06TNXY7R1B",
+    "channelName": "incident-response",
+    "user": "garrytan",
+    "timestamp": "2025-05-13T02:15:00Z",
+    "text": "INCIDENT: GBrain sync failing for repos > 500 pages. Root cause identified — the wikilink resolver is O(n²) on page count. Fix going out in v0.32.1.",
+    "threadReplies": 9,
+    "reactions": [{ "name": "fire_engine", "count": 5 }, { "name": "saluting_face", "count": 3 }]
+  },
+  {
+    "id": "msg_006",
+    "channel": "C06UPWZ8S3C",
+    "channelName": "product-feedback",
+    "user": "emily_pm",
+    "timestamp": "2025-05-13T14:00:00Z",
+    "text": "Customer request from Acme Corp: they want the ability to auto-assign tickets based on team capacity, not just expertise. Adding to the backlog — this could be a big differentiator.",
+    "threadReplies": 5,
+    "reactions": [{ "name": "memo", "count": 2 }, { "name": "star", "count": 4 }]
+  },
+  {
+    "id": "msg_007",
+    "channel": "C04QZHN3E7K",
+    "channelName": "eng-general",
+    "user": "alexkim",
+    "timestamp": "2025-05-13T16:45:00Z",
+    "text": "RFC: Should we switch from ZeroEntropy embeddings to self-hosted ONNX models? Latency would drop from ~200ms to ~15ms per batch. Trade-off is model quality (zembed-1 is still better on MTEB).",
+    "threadReplies": 18,
+    "reactions": [{ "name": "thinking_face", "count": 8 }, { "name": "+1", "count": 5 }]
+  },
+  {
+    "id": "msg_008",
+    "channel": "C05RKWT8P2N",
+    "channelName": "frontend-team",
+    "user": "priyad",
+    "timestamp": "2025-05-14T09:00:00Z",
+    "text": "Pushed the new ticket detail slide-over panel. Added assignment reasoning section — shows WHY a person was assigned with evidence links. PR #842 ready for review.",
+    "threadReplies": 3,
+    "reactions": [{ "name": "rocket", "count": 6 }]
+  },
+  {
+    "id": "msg_009",
+    "channel": "C05SMXZ6Q9A",
+    "channelName": "backend-infra",
+    "user": "HrsPythonix",
+    "timestamp": "2025-05-14T11:20:00Z",
+    "text": "Multi-repo ingestion pipeline is stable. Tested with 15 repos concurrently — memory stays under 512MB thanks to streaming page writes. The slug-based namespacing is clean.",
+    "threadReplies": 2,
+    "reactions": [{ "name": "tada", "count": 7 }]
+  },
+  {
+    "id": "msg_010",
+    "channel": "C06UPWZ8S3C",
+    "channelName": "product-feedback",
+    "user": "emily_pm",
+    "timestamp": "2025-05-14T15:30:00Z",
+    "text": "Demo went great! Judges loved the auto-routing. One suggestion: can we show a confidence score alongside the assignment? Like \"92% match\" — makes the AI decision feel more transparent.",
+    "threadReplies": 6,
+    "reactions": [{ "name": "heart", "count": 9 }, { "name": "100", "count": 4 }]
+  },
+  {
+    "id": "msg_011",
+    "channel": "C04QZHN3E7K",
+    "channelName": "eng-general",
+    "user": "marcusj",
+    "timestamp": "2025-05-15T08:30:00Z",
+    "text": "Sprint retro notes: we shipped 23 tickets this sprint, 18 were AI-generated. Accuracy of assignment was 78% (14/18 correct on first try). Main miss: cross-team tickets where expertise overlaps.",
+    "threadReplies": 11,
+    "reactions": [{ "name": "chart_with_upwards_trend", "count": 5 }]
+  },
+  {
+    "id": "msg_012",
+    "channel": "C05SMXZ6Q9A",
+    "channelName": "backend-infra",
+    "user": "alexkim",
+    "timestamp": "2025-05-15T13:00:00Z",
+    "text": "Coda integration is live — pulling in sprint docs, meeting notes, and design specs as context for the knowledge graph. Pages are ingested as `coda/doc-slug` entities with backlinks to relevant issues.",
+    "threadReplies": 4,
+    "reactions": [{ "name": "link", "count": 3 }, { "name": "tada", "count": 5 }]
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "integrations": [
+    {
+      "id": "slack",
+      "name": "Slack",
+      "status": "connected",
+      "connectedAt": "2025-05-10T08:00:00Z",
+      "lastSyncAt": "2025-05-15T18:00:00Z",
+      "config": {
+        "workspace": "ai-pm-team",
+        "channels": 5,
+        "messagesIngested": 1247,
+        "threadsIngested": 89
+      },
+      "dataPath": "data/integrations/slack/"
+    },
+    {
+      "id": "coda",
+      "name": "Coda",
+      "status": "connected",
+      "connectedAt": "2025-05-11T10:00:00Z",
+      "lastSyncAt": "2025-05-15T17:30:00Z",
+      "config": {
+        "workspace": "AI PM Workspace",
+        "docsIngested": 6,
+        "tablesIngested": 3,
+        "foldersTracked": 6
+      },
+      "dataPath": "data/integrations/coda/"
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "status": "connected",
+      "connectedAt": "2025-05-01T09:00:00Z",
+      "lastSyncAt": "2025-05-16T12:00:00Z",
+      "config": {
+        "repos": 2,
+        "totalPagesIngested": 2048,
+        "contributorsTracked": 12
+      },
+      "dataPath": "data/repos/"
+    }
+  ]
+}

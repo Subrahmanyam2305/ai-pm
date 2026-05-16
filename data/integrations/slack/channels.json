@@ -1,0 +1,37 @@
+[
+  {
+    "id": "C04QZHN3E7K",
+    "name": "eng-general",
+    "topic": "Engineering discussions, standups, and announcements",
+    "memberCount": 24,
+    "isArchived": false
+  },
+  {
+    "id": "C05RKWT8P2N",
+    "name": "frontend-team",
+    "topic": "React, UI/UX, design system discussions",
+    "memberCount": 8,
+    "isArchived": false
+  },
+  {
+    "id": "C05SMXZ6Q9A",
+    "name": "backend-infra",
+    "topic": "Backend services, databases, DevOps",
+    "memberCount": 11,
+    "isArchived": false
+  },
+  {
+    "id": "C06TNXY7R1B",
+    "name": "incident-response",
+    "topic": "Active incidents and postmortems",
+    "memberCount": 18,
+    "isArchived": false
+  },
+  {
+    "id": "C06UPWZ8S3C",
+    "name": "product-feedback",
+    "topic": "Customer feedback, feature requests, NPS",
+    "memberCount": 15,
+    "isArchived": false
+  }
+]

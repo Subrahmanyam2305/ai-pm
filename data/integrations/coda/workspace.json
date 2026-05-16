@@ -1,0 +1,21 @@
+{
+  "workspace": {
+    "id": "ws_ai_pm_2025",
+    "name": "AI PM Workspace",
+    "url": "https://coda.io/d/ai-pm-workspace/_dXyz123"
+  },
+  "stats": {
+    "totalDocs": 6,
+    "totalTables": 3,
+    "lastSyncedAt": "2025-05-15T18:00:00Z",
+    "syncStatus": "healthy"
+  },
+  "folders": [
+    { "name": "Engineering/Sprints", "docCount": 4 },
+    { "name": "Engineering/Architecture Decisions", "docCount": 7 },
+    { "name": "Engineering/Retros", "docCount": 4 },
+    { "name": "Engineering/Docs", "docCount": 3 },
+    { "name": "Product/PRDs", "docCount": 5 },
+    { "name": "Product/Meeting Notes", "docCount": 12 }
+  ]
+}
