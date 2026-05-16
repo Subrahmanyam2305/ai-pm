@@ -114,11 +114,27 @@ export function TicketDetail({ ticket, contributors, onClose, onMove }: TicketDe
           {/* Why assigned to this person? */}
           {ticket.assignee && (
             <Section title="Why I assigned to this person?">
-              <div className="bg-gradient-to-r from-indigo-50 to-blue-50 border border-indigo-100 rounded-lg p-3">
+              <div className="bg-gradient-to-r from-indigo-50 to-blue-50 border border-indigo-100 rounded-lg p-3 mb-3">
                 <p className="text-[12px] text-indigo-800 leading-relaxed">
                   {ticket.assignmentReasoning || `${ticket.assignee} was selected based on expertise overlap with the ticket's domain and contribution history.`}
                 </p>
               </div>
+              {assignee?.recentActivity && assignee.recentActivity.length > 0 && (
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">Evidence: Recent Contributions</p>
+                  <div className="space-y-1.5">
+                    {assignee.recentActivity.slice(0, 5).map((pr, i) => (
+                      <div key={i} className="flex items-start gap-2 text-[11px] py-1.5 px-2.5 rounded-md bg-gray-50 border border-gray-100 hover:bg-gray-100 transition-colors">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2684ff" strokeWidth="2" className="flex-shrink-0 mt-0.5">
+                          <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4" />
+                          <path d="M9 18c-4.51 2-5-2-7-2" />
+                        </svg>
+                        <span className="text-gray-700 leading-snug">{pr}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </Section>
           )}
 

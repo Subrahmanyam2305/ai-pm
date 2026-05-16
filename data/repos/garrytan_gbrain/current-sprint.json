@@ -241,6 +241,36 @@
       "reasoning": "Open issue with 0 comments",
       "agentPrompt": "## Task: PGLite upgrade wedge: applyForwardReferenceBootstrap missing v60 oauth_clients forward refs\n\n### Context\n# PGLite upgrade wedge: applyForwardReferenceBootstrap missing v60 oauth_clients forward refs\n\n**State**: open | **Labels**: none\n**Author**: 1SF | **Comments**: 0\n\n## Summary\n\nPGLite brains at `config.version=54` (pre-v60) can't advance to v66 because `applyForwardReferenceBootstrap` in `src/core/pglite-engine.ts` doesn't add `oauth_clients.source_id` + `oauth_clients.federated_read` before PGLITE_SCHEMA_SQL replay. The replay's `CREATE INDEX ON oauth_clients(source_id)` then fails with a misle\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/garrytan/gbrain/issues/1018\n",
       "createdAt": "2026-05-16T21:47:09.257Z"
+    },
+    {
+      "id": "issue-mp8z1rha",
+      "title": "Fix CJK tokenization breaking search results",
+      "description": "When searching for Chinese characters, the search returns no results because the tokenizer does not handle CJK properly",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "garagon",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [],
+      "reasoning": "Manually created issue. User provided a description indicating this work is needed.",
+      "assignmentReasoning": "Assigned to @garagon because they have 5 contributions in the \"search\" area. Recent relevant work: \"postgres-engine: scope search statement_timeout to the transaction\". With 29 total PRs, they are one of the most active contributors in this domain.",
+      "createdAt": "2026-05-16T23:22:46.750Z"
+    },
+    {
+      "id": "issue-mp8z208x",
+      "title": "Add OAuth2 PKCE flow for secure authentication",
+      "description": "We need to implement the PKCE extension for our OAuth2 flow to prevent authorization code interception attacks",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "panda850819",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [],
+      "reasoning": "Manually created issue. User provided a description indicating this work is needed.",
+      "assignmentReasoning": "Assigned to @panda850819 because they have 1 contributions in the \"oauth\" area (also active in: auth). Recent relevant work: \"feat(auth): add --redirect-uri + --token-endpoint-auth-method to register-client\" and \"fix(http): bridge ChatGPT MCP connector + Claude confidential-client OAuth\". With 6 total PRs, they are one of the most active contributors in this domain.",
+      "createdAt": "2026-05-16T23:22:58.113Z"
     }
   ]
 }

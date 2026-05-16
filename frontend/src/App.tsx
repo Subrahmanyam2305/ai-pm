@@ -5,6 +5,7 @@ import { Board } from "./components/Board";
 import { TicketDetail } from "./components/TicketDetail";
 import { Graph3D } from "./components/Graph3D";
 import { Sidebar } from "./components/Sidebar";
+import { CreateIssueModal } from "./components/CreateIssueModal";
 
 type View = "board" | "graph";
 
@@ -28,6 +29,9 @@ export default function App() {
   const [repos, setRepos] = useState<RepoEntry[]>([]);
   const [selectedRepo, setSelectedRepo] = useState("garrytan_gbrain");
   const [addingRepo, setAddingRepo] = useState(false);
+  const [showCreateIssue, setShowCreateIssue] = useState(false);
+  const [creatingIssue, setCreatingIssue] = useState(false);
+  const [createIssueResult, setCreateIssueResult] = useState<any>(null);
 
   const fetchRepos = useCallback(async () => {
     try {
@@ -120,6 +124,29 @@ export default function App() {
     }
   };
 
+  const handleCreateIssue = async (data: { title: string; description: string; priority: string }) => {
+    setCreatingIssue(true);
+    try {
+      const res = await fetch(`/api/repos/${selectedRepo}/issues/route`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (res.ok) {
+        const result = await res.json();
+        setCreateIssueResult(result);
+        await fetchBoard();
+      }
+    } finally {
+      setCreatingIssue(false);
+    }
+  };
+
+  const handleCloseCreateIssue = () => {
+    setShowCreateIssue(false);
+    setCreateIssueResult(null);
+  };
+
   const handleMoveTicket = async (ticketId: string, status: Ticket["status"]) => {
     setBoard((prev) => ({
       ...prev,
@@ -142,6 +169,7 @@ export default function App() {
         sprint={board.sprints[0]}
         onGenerate={handleGenerate}
         generating={generating}
+        onCreateIssue={() => setShowCreateIssue(true)}
       />
       <div className="flex-1 flex overflow-hidden">
         <Sidebar
@@ -173,6 +201,14 @@ export default function App() {
           contributors={board.contributors}
           onClose={() => setSelectedTicket(null)}
           onMove={handleMoveTicket}
+        />
+      )}
+      {showCreateIssue && (
+        <CreateIssueModal
+          onClose={handleCloseCreateIssue}
+          onSubmit={handleCreateIssue}
+          submitting={creatingIssue}
+          result={createIssueResult}
         />
       )}
     </div>

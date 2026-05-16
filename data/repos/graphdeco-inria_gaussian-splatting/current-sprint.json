@@ -239,6 +239,21 @@
       "reasoning": "Open issue with 1 comments",
       "agentPrompt": "## Task: Inspecting core dump files\n\n### Context\n# Inspecting core dump files\n\n**State**: open | **Labels**: none\n**Author**: nicolaihaeni | **Comments**: 1\n\nHi \r\n\r\nThis might be a naive question, but I was wondering how you are inspecting the snapshot_fw/bw.dump files? Is there a way I can do this myself?\r\n\r\nThank you\n\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/graphdeco-inria/gaussian-splatting/issues/252\n",
       "createdAt": "2026-05-16T22:36:05.432Z"
+    },
+    {
+      "id": "issue-mp8z5ur5",
+      "title": "implement a human face specific model in the repo",
+      "description": "For talking head avatar use case, implement a human face specific gaussian splatting model which can take in reference images and other needed things as input and generate the required gaussian splatting",
+      "type": "feature",
+      "priority": "high",
+      "status": "backlog",
+      "assignee": "HrsPythonix",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [],
+      "reasoning": "Manually created issue. User provided a description indicating this work is needed.",
+      "assignmentReasoning": "HrsPythonix was assigned based on their expertise in general development (5 contributions).",
+      "createdAt": "2026-05-16T23:25:57.617Z"
     }
   ]
 }

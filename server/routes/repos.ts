@@ -178,6 +178,63 @@ reposRoutes.post("/:slug/generate/sprint", async (c) => {
   return c.json(result);
 });
 
+// POST /api/repos/:slug/issues/route - auto-route a new issue to the best contributor
+reposRoutes.post("/:slug/issues/route", async (c) => {
+  const slug = c.req.param("slug");
+  const body = await c.req.json().catch(() => ({}));
+  const { title, description, priority } = body as { title?: string; description?: string; priority?: string };
+
+  if (!title) {
+    return c.json({ error: "Title is required" }, 400);
+  }
+
+  const repoDir = join(DATA_DIR, "repos", slug);
+  let contributors: any[] = [];
+  try {
+    const raw = await readFile(join(repoDir, "contributors.json"), "utf-8");
+    contributors = JSON.parse(raw);
+  } catch {}
+
+  if (contributors.length === 0) {
+    return c.json({ error: "No contributors data available for this repo" }, 400);
+  }
+
+  const { matchContributorWithEvidence, buildRichReasoning } = await import("../../scripts/generate-sprint");
+
+  const result = matchContributorWithEvidence(title, description || "", [], contributors);
+  const assignee = result?.login || contributors[0]?.login;
+  const assignmentReasoning = buildRichReasoning(title, description || "", [], assignee, contributors);
+
+  const ticket = {
+    id: `issue-${Date.now().toString(36)}`,
+    title,
+    description: description || "",
+    type: "feature" as const,
+    priority: (priority as any) || "medium",
+    status: "backlog" as const,
+    assignee,
+    labels: [],
+    storyPoints: 5,
+    sources: [],
+    reasoning: `Manually created issue. ${description ? "User provided a description indicating this work is needed." : ""}`,
+    assignmentReasoning,
+    createdAt: new Date().toISOString(),
+  };
+
+  // Append to current-sprint.json
+  let sprintData: { sprint: any; tickets: any[] } = { sprint: null, tickets: [] };
+  try {
+    const raw = await readFile(join(repoDir, "current-sprint.json"), "utf-8");
+    sprintData = JSON.parse(raw);
+  } catch {}
+
+  sprintData.tickets.push(ticket);
+  await mkdir(repoDir, { recursive: true });
+  await writeFile(join(repoDir, "current-sprint.json"), JSON.stringify(sprintData, null, 2));
+
+  return c.json({ ticket, matchDetails: result ? { score: result.score, matchedAreas: result.matchedAreas, relevantPRs: result.relevantPRs } : null });
+});
+
 // Background ingestion pipeline
 async function runIngestionPipeline(slug: string, repoName: string) {
   const repos = await loadRepos();
