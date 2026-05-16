@@ -1,0 +1,246 @@
+{
+  "sprint": {
+    "id": "sprint-1778968029257",
+    "name": "Auto-Generated Sprint",
+    "goal": "Address 1 bugs and deliver 9 features",
+    "tickets": [
+      "feat-issue-377",
+      "feat-issue-1059",
+      "feat-issue-203",
+      "feat-issue-468",
+      "feat-issue-579",
+      "fix-issue-429",
+      "feat-issue-171",
+      "feat-issue-302",
+      "feat-issue-394",
+      "feat-issue-1018"
+    ],
+    "startDate": "2026-05-16T21:47:09.257Z",
+    "endDate": "2026-05-30T21:47:09.257Z",
+    "generatedAt": "2026-05-16T21:47:09.257Z"
+  },
+  "tickets": [
+    {
+      "id": "feat-issue-377",
+      "title": "Minions: support execution of arbitrary Python scripts",
+      "description": "# Minions: support execution of arbitrary Python scripts\n\n**State**: open | **Labels**: none\n**Author**: papiofficial | **Comments**: 0\n\n## Feature Request\n\n### Summary\nMinions currently only execute ",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "garrytan",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "Minions: support execution of arbitrary Python scripts",
+          "url": "https://github.com/garrytan/gbrain/issues/377",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 0 comments",
+      "agentPrompt": "## Task: Minions: support execution of arbitrary Python scripts\n\n### Context\n# Minions: support execution of arbitrary Python scripts\n\n**State**: open | **Labels**: none\n**Author**: papiofficial | **Comments**: 0\n\n## Feature Request\n\n### Summary\nMinions currently only execute gbrain-specific work. They need to be able to run arbitrary Python scripts.\n\n### Motivation\nThe current design limits minion utility to gbrain-native tasks. For real-world agent workflows, minions need to be general-purpose Python executors — able to run any script, not just ones that interact with \n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/garrytan/gbrain/issues/377\n",
+      "createdAt": "2026-05-16T21:47:09.256Z"
+    },
+    {
+      "id": "feat-issue-1059",
+      "title": "gbrain init --migrate-only emits excessive PostgreSQL NOTICE logs on existing   schema",
+      "description": "# gbrain init --migrate-only emits excessive PostgreSQL NOTICE logs on existing   schema\n\n**State**: open | **Labels**: none\n**Author**: codxt | **Comments**: 0\n\n  - Command: `gbrain init --migrate-on",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "orendi84",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "gbrain init --migrate-only emits excessive PostgreSQL NOTICE logs on existing   schema",
+          "url": "https://github.com/garrytan/gbrain/issues/1059",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 0 comments",
+      "agentPrompt": "## Task: gbrain init --migrate-only emits excessive PostgreSQL NOTICE logs on existing   schema\n\n### Context\n# gbrain init --migrate-only emits excessive PostgreSQL NOTICE logs on existing   schema\n\n**State**: open | **Labels**: none\n**Author**: codxt | **Comments**: 0\n\n  - Command: `gbrain init --migrate-only`\n  - Symptom: Railway rate limit 500 logs/sec, messages dropped\n  - Repeated output: `relation \"... \" already exists, skipping`, SQLSTATE `42P07`\n  - Expected: successful idempotent migrations should be quiet or summarize\n    notices\n  - Suggested fix: suppress PostgreSQL `NOTICE` output during m\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/garrytan/gbrain/issues/1059\n",
+      "createdAt": "2026-05-16T21:47:09.256Z"
+    },
+    {
+      "id": "feat-issue-203",
+      "title": "init: --provider flags required even when config.json has persisted embedding settings (DX)",
+      "description": "# init: --provider flags required even when config.json has persisted embedding settings (DX)\n\n**State**: open | **Labels**: none\n**Author**: jamebobob | **Comments**: 1\n\nRunning a BGE-M3 local embedd",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "rafaelreis-r",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "init: --provider flags required even when config.json has persisted embedding settings (DX)",
+          "url": "https://github.com/garrytan/gbrain/issues/203",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 1 comments",
+      "agentPrompt": "## Task: init: --provider flags required even when config.json has persisted embedding settings (DX)\n\n### Context\n# init: --provider flags required even when config.json has persisted embedding settings (DX)\n\n**State**: open | **Labels**: none\n**Author**: jamebobob | **Comments**: 1\n\nRunning a BGE-M3 local embedding setup on v0.10.3 using the pluggable provider layer from #172. `~/.gbrain/config.json` has the embedding settings persisted:\n\n```json\n{\n  \"engine\": \"pglite\",\n  \"database_path\": \"/home/user/.gbrain/brain.pglite\",\n  \"embedding\": {\n    \"provider\": \"ollama\",\n    \"model\": \"bge-m3\",\n    \"dimensions\": \n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/garrytan/gbrain/issues/203\n",
+      "createdAt": "2026-05-16T21:47:09.256Z"
+    },
+    {
+      "id": "feat-issue-468",
+      "title": "[NaN] score prefix in `gbrain query` output (v0.10.1, Postgres engine)",
+      "description": "# [NaN] score prefix in `gbrain query` output (v0.10.1, Postgres engine)\n\n**State**: open | **Labels**: none\n**Author**: kenyonslaneytom-collab | **Comments**: 0\n\n## Repro\n\nFresh install on macOS, `gb",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "notjbg",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "[NaN] score prefix in `gbrain query` output (v0.10.1, Postgres engine)",
+          "url": "https://github.com/garrytan/gbrain/issues/468",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 0 comments",
+      "agentPrompt": "## Task: [NaN] score prefix in `gbrain query` output (v0.10.1, Postgres engine)\n\n### Context\n# [NaN] score prefix in `gbrain query` output (v0.10.1, Postgres engine)\n\n**State**: open | **Labels**: none\n**Author**: kenyonslaneytom-collab | **Comments**: 0\n\n## Repro\n\nFresh install on macOS, `gbrain` v0.10.1, Postgres engine pointing at a Supabase project (Postgres 17.6, pgvector 0.8.0, pg_trgm 1.6).\n\nVault: 7 markdown pages, 10 chunks, all embedded with `text-embedding-3-large`.\n\n```\n$ gbrain query \"folder conventions\"\n[NaN] claude -- # helm-vault — rulebook\n[NaN] claude -- ## 1. Folder c\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/garrytan/gbrain/issues/468\n",
+      "createdAt": "2026-05-16T21:47:09.256Z"
+    },
+    {
+      "id": "feat-issue-579",
+      "title": "Security: please enable private vulnerability reporting",
+      "description": "# Security: please enable private vulnerability reporting\n\n**State**: open | **Labels**: none\n**Author**: zts212653 | **Comments**: 0\n\nHi — we found a security-relevant issue in the v0.26 HTTP MCP OAu",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "garrytan",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "Security: please enable private vulnerability reporting",
+          "url": "https://github.com/garrytan/gbrain/issues/579",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 0 comments",
+      "agentPrompt": "## Task: Security: please enable private vulnerability reporting\n\n### Context\n# Security: please enable private vulnerability reporting\n\n**State**: open | **Labels**: none\n**Author**: zts212653 | **Comments**: 0\n\nHi — we found a security-relevant issue in the v0.26 HTTP MCP OAuth path while reviewing GBrain's source code.\n\nYour `SECURITY.md` directs reporters to use [GitHub private security advisories](https://github.com/garrytan/gbrain/security/advisories/new), but private vulnerability reporting is not currently enabled on this repository, so external reporters cannot s\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/garrytan/gbrain/issues/579\n",
+      "createdAt": "2026-05-16T21:47:09.256Z"
+    },
+    {
+      "id": "fix-issue-429",
+      "title": "[Bug] Always-on conventions don't fire on Claude Code — install missing hook layer",
+      "description": "# [Bug] Always-on conventions don't fire on Claude Code — install missing hook layer\n\n**State**: open | **Labels**: bug\n**Author**: Sihui | **Comments**: 1\n\n**What happened?**\n\ngbrain documents three ",
+      "type": "bug",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "notjbg",
+      "labels": [
+        "bug"
+      ],
+      "storyPoints": 3,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "[Bug] Always-on conventions don't fire on Claude Code — install missing hook layer",
+          "url": "https://github.com/garrytan/gbrain/issues/429",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 1 comments",
+      "agentPrompt": "## Task: [Bug] Always-on conventions don't fire on Claude Code — install missing hook layer\n\n### Context\n# [Bug] Always-on conventions don't fire on Claude Code — install missing hook layer\n\n**State**: open | **Labels**: bug\n**Author**: Sihui | **Comments**: 1\n\n**What happened?**\n\ngbrain documents three always-on conventions that are supposed to fire automatically on every Claude Code session:\n1. **Signal detection on every inbound message** (`skills/signal-detector/SKILL.md`)\n2. **Brain-first lookup before external APIs** (`skills/conventions/brain-first.md`)\n3. **Quality conventions on every brai\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/garrytan/gbrain/issues/429\n",
+      "createdAt": "2026-05-16T21:47:09.256Z"
+    },
+    {
+      "id": "feat-issue-171",
+      "title": "Trigger functions `update_page_search_vector*` have mutable `search_path` (Supabase linter WARN)",
+      "description": "# Trigger functions `update_page_search_vector*` have mutable `search_path` (Supabase linter WARN)\n\n**State**: open | **Labels**: none\n**Author**: notjbg | **Comments**: 0\n\n## Environment\n\n- gbrain 0.",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "garagon",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "Trigger functions `update_page_search_vector*` have mutable `search_path` (Supabase linter WARN)",
+          "url": "https://github.com/garrytan/gbrain/issues/171",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 0 comments",
+      "agentPrompt": "## Task: Trigger functions `update_page_search_vector*` have mutable `search_path` (Supabase linter WARN)\n\n### Context\n# Trigger functions `update_page_search_vector*` have mutable `search_path` (Supabase linter WARN)\n\n**State**: open | **Labels**: none\n**Author**: notjbg | **Comments**: 0\n\n## Environment\n\n- gbrain 0.10.1\n- Postgres engine on Supabase\n- Flagged by Supabase's security advisor (lint `0011_function_search_path_mutable`)\n\n## Symptom\n\n`get_advisors(security)` returns (level: WARN, category: SECURITY):\n\n```\nFunction `public.update_page_search_vector` has a role mutable search_path\nFunction `public.upd\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/garrytan/gbrain/issues/171\n",
+      "createdAt": "2026-05-16T21:47:09.257Z"
+    },
+    {
+      "id": "feat-issue-302",
+      "title": "check-update is blind on source-linked installs when origin/master is ahead",
+      "description": "# check-update is blind on source-linked installs when origin/master is ahead\n\n**State**: open | **Labels**: none\n**Author**: alexputici | **Comments**: 1\n\n## Summary\n\nOn a source-linked GBrain instal",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "vinsew",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "check-update is blind on source-linked installs when origin/master is ahead",
+          "url": "https://github.com/garrytan/gbrain/issues/302",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 1 comments",
+      "agentPrompt": "## Task: check-update is blind on source-linked installs when origin/master is ahead\n\n### Context\n# check-update is blind on source-linked installs when origin/master is ahead\n\n**State**: open | **Labels**: none\n**Author**: alexputici | **Comments**: 1\n\n## Summary\n\nOn a source-linked GBrain install, `gbrain check-update --json` reports `update_available: false` with `error: \"no_releases\"`, even though the local checkout is behind `origin/master` and a newer upstream version exists.\n\nThis appears to come from two related behaviors:\n\n1. `check-update` only checks GitHub Releases (`/releases/la\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/garrytan/gbrain/issues/302\n",
+      "createdAt": "2026-05-16T21:47:09.257Z"
+    },
+    {
+      "id": "feat-issue-394",
+      "title": "gbrain dream --dry-run --json prints [dry-run] preamble on stdout before JSON CycleReport",
+      "description": "# gbrain dream --dry-run --json prints [dry-run] preamble on stdout before JSON CycleReport\n\n**State**: open | **Labels**: none\n**Author**: ChenyqThu | **Comments**: 0\n\n### Observed\n\nRunning `gbrain d",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "garrytan",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "gbrain dream --dry-run --json prints [dry-run] preamble on stdout before JSON CycleReport",
+          "url": "https://github.com/garrytan/gbrain/issues/394",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 0 comments",
+      "agentPrompt": "## Task: gbrain dream --dry-run --json prints [dry-run] preamble on stdout before JSON CycleReport\n\n### Context\n# gbrain dream --dry-run --json prints [dry-run] preamble on stdout before JSON CycleReport\n\n**State**: open | **Labels**: none\n**Author**: ChenyqThu | **Comments**: 0\n\n### Observed\n\nRunning `gbrain dream --dry-run --json [--dir DIR]` prints a human-readable preamble to stdout before the JSON:\n\n```\n$ gbrain dream --dry-run --json --dir ~/brain | head -3\n[dry-run] Would embed 0 chunks across 1953 pages\n{\n  \"schema_version\": \"1\",\n```\n\nThe JSON starts at byte 49 (offset varies with page/chunk count\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/garrytan/gbrain/issues/394\n",
+      "createdAt": "2026-05-16T21:47:09.257Z"
+    },
+    {
+      "id": "feat-issue-1018",
+      "title": "PGLite upgrade wedge: applyForwardReferenceBootstrap missing v60 oauth_clients forward refs",
+      "description": "# PGLite upgrade wedge: applyForwardReferenceBootstrap missing v60 oauth_clients forward refs\n\n**State**: open | **Labels**: none\n**Author**: 1SF | **Comments**: 0\n\n## Summary\n\nPGLite brains at `confi",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "panda850819",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "PGLite upgrade wedge: applyForwardReferenceBootstrap missing v60 oauth_clients forward refs",
+          "url": "https://github.com/garrytan/gbrain/issues/1018",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 0 comments",
+      "agentPrompt": "## Task: PGLite upgrade wedge: applyForwardReferenceBootstrap missing v60 oauth_clients forward refs\n\n### Context\n# PGLite upgrade wedge: applyForwardReferenceBootstrap missing v60 oauth_clients forward refs\n\n**State**: open | **Labels**: none\n**Author**: 1SF | **Comments**: 0\n\n## Summary\n\nPGLite brains at `config.version=54` (pre-v60) can't advance to v66 because `applyForwardReferenceBootstrap` in `src/core/pglite-engine.ts` doesn't add `oauth_clients.source_id` + `oauth_clients.federated_read` before PGLITE_SCHEMA_SQL replay. The replay's `CREATE INDEX ON oauth_clients(source_id)` then fails with a misle\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/garrytan/gbrain/issues/1018\n",
+      "createdAt": "2026-05-16T21:47:09.257Z"
+    }
+  ]
+}

@@ -1,0 +1,679 @@
+[
+  {
+    "login": "garrytan",
+    "avatar": "https://avatars.githubusercontent.com/u/19957?v=4",
+    "commitCount": 0,
+    "prCount": 147,
+    "expertise": [
+      "doctor",
+      "mcp",
+      "sync",
+      "database",
+      "security",
+      "export"
+    ],
+    "recentActivity": [
+      "v0.28.2 feat: remote-source MCP + scope hierarchy + whoami",
+      "v0.28.12 feat: LongMemEval benchmark harness",
+      "fix: pass sourceId in cycle sync phase to prevent full reimport",
+      "v0.31.7 fix-wave: doctor stops crying wolf — 5 community PRs (#798 + #788 + #536 + #376 + #128 adapted)",
+      "fix: community fix wave — 10 PRs, 7 contributors (v0.9.1)"
+    ],
+    "areas": {
+      "search": 10,
+      "mcp": 14,
+      "wave": 2,
+      "security": 12,
+      "sync": 14,
+      "config": 6,
+      "schema": 1,
+      "database": 13,
+      "export": 11,
+      "embeddings": 10,
+      "supervisor": 6,
+      "subagent": 1,
+      "providers": 6,
+      "extract+migrate": 1,
+      "doctor": 18,
+      "api": 7,
+      ": gbrain-context openclaw context engine — deterministic temporal": 1,
+      "embed": 1,
+      "minions": 1,
+      "dream": 1,
+      "v0.10.3": 1,
+      ": 8 root-cause fixes from ": 1,
+      "entities": 3,
+      ": frontmatter-guard — 0 resolver warnings + validate/audit": 1,
+      " wave": 1,
+      "eval": 1,
+      "frontend": 3,
+      "import": 1,
+      ": v0.15.4 — pgbouncer prepare": 1,
+      "db": 1,
+      "oauth": 2,
+      "cjk": 1,
+      ": pglite": 1,
+      ": thin-client mode (gbrain init --mcp-only + gbrain remote ping": 1,
+      "v0.33.3": 1,
+      ": stdio mcp graceful cleanup + engine-aware auth": 1,
+      "-wave": 1
+    }
+  },
+  {
+    "login": "garrytan-agents",
+    "avatar": "https://avatars.githubusercontent.com/u/281202884?v=4",
+    "commitCount": 16,
+    "prCount": 39,
+    "expertise": [
+      "supervisor",
+      "doctor",
+      "embeddings",
+      "security",
+      "sync",
+      "api"
+    ],
+    "recentActivity": [
+      "v0.26.8 feat(migration): v35 auto-RLS event trigger — new tables always secure",
+      "rfc: temporal axis for contradiction probe — field report from Wintermute",
+      "fix: thread source_id through embed --stale for multi-source brains",
+      "v0.28.7 fix: adaptive embed batch sizing for Voyage token limits",
+      "fix: use canonical Anthropic model IDs (claude-sonnet-4-6, not -20250929)"
+    ],
+    "areas": {
+      "embeddings": 8,
+      "skillpack": 2,
+      "sync": 7,
+      "supervisor": 10,
+      "doctor": 10,
+      "oauth": 2,
+      "security": 8,
+      "mcp": 2,
+      "api": 7,
+      ": gbrain-context openclaw context engine — deterministic temporal": 1,
+      "v0.26.5": 1,
+      "entities": 2,
+      "recipes": 2,
+      "providers": 3,
+      "config": 4,
+      ": lightweight ": 2,
+      "admin": 2,
+      "search-lite": 2,
+      "search": 3,
+      " dream": 1,
+      "migration": 2,
+      "database": 3,
+      "embed": 1
+    }
+  },
+  {
+    "login": "garagon",
+    "commitCount": 0,
+    "prCount": 29,
+    "expertise": [
+      "security",
+      "search",
+      "doctor",
+      "export",
+      "mcp",
+      "api"
+    ],
+    "recentActivity": [
+      "security: enforce scopes on remote MCP + log real op names",
+      "fix(oauth): clamp authorize() requested scopes against client.scope (RFC 6749 §3.3)",
+      "security: add path containment to LocalStorage backend",
+      "security: clamp list_pages and get_ingest_log limits",
+      "postgres-engine: scope search statement_timeout to the transaction"
+    ],
+    "areas": {
+      "security": 27,
+      "export": 4,
+      "search": 5,
+      "doctor": 5,
+      "sync": 1,
+      "mcp": 2,
+      "api": 2,
+      "database": 2,
+      "privacy": 1,
+      "embeddings": 2,
+      "providers": 1,
+      "oauth": 1
+    }
+  },
+  {
+    "login": "Kage18",
+    "commitCount": 0,
+    "prCount": 24,
+    "expertise": [
+      "doctor",
+      "sync",
+      "export",
+      "mcp",
+      "database"
+    ],
+    "recentActivity": [
+      "Honor positional check-backlinks directory",
+      "Add Astro files to code sync",
+      "Silence doctor progress in JSON mode",
+      "Silence doctor progress in JSON mode",
+      "Normalize mixed-case slugs during imports"
+    ],
+    "areas": {
+      "doctor": 6,
+      "sync": 4,
+      "export": 4,
+      "mcp": 4,
+      "database": 2
+    }
+  },
+  {
+    "login": "vinsew",
+    "commitCount": 0,
+    "prCount": 22,
+    "expertise": [
+      "cjk",
+      "export",
+      "database",
+      "frontend",
+      "sync",
+      "doctor"
+    ],
+    "recentActivity": [
+      "fix(check-update): distinguish transient errors from no_releases (cron alert noise)",
+      "fix(extract): dry-run reports net-new rows, not raw candidates (closes #397)",
+      "chore: bump plugin + skills manifest version 0.25.1 → 0.32.0",
+      "fix: preserve CJK paths in gbrain sync (core.quotepath=false)",
+      "fix(subagent): drop JSON.stringify on jsonb writes (orchestrator slug-collection bug)"
+    ],
+    "areas": {
+      "mcp": 1,
+      "database": 4,
+      "operations": 1,
+      "entities": 1,
+      "autopilot": 1,
+      "cycle": 1,
+      "frontend": 3,
+      "cli": 1,
+      "cjk": 5,
+      "sync": 2,
+      "api": 1,
+      "config": 1,
+      "migrations/v0.13.0": 1,
+      "supervisor": 1,
+      "export": 5,
+      "import": 1,
+      "chunker": 1,
+      "embeddings": 1,
+      "doctor": 2,
+      "pglite": 1,
+      "deps": 1,
+      "providers": 1,
+      "e2e": 1,
+      "check-update": 1,
+      "extract": 1,
+      "subagent": 1
+    }
+  },
+  {
+    "login": "100yenadmin",
+    "commitCount": 0,
+    "prCount": 16,
+    "expertise": [
+      "embeddings",
+      "export",
+      "providers",
+      "security",
+      "database",
+      "sync"
+    ],
+    "recentActivity": [
+      "fix: scope stale embedding queries by source",
+      "feat: import normalized media evidence",
+      "fix: preserve source id during sync imports",
+      "feat: quick OpenClaw Codex auth adapter for providers",
+      "feat: provider auth resolver seam"
+    ],
+    "areas": {
+      "embeddings": 4,
+      "export": 4,
+      "security": 3,
+      "providers": 4,
+      "database": 2,
+      "config": 1,
+      "doctor": 1,
+      "sync": 2,
+      "frontend": 1
+    }
+  },
+  {
+    "login": "ab0991-oss",
+    "commitCount": 0,
+    "prCount": 14,
+    "expertise": [
+      "action-brain",
+      "sync",
+      "doctor",
+      "entities"
+    ],
+    "recentActivity": [
+      "feat(action-brain): Action Brain 0.2 — draft approvals, wacli send, concurrent retry correctness (v0.14.0)",
+      "feat: shell job type + worker abort-path fix (v0.15.1)",
+      "feat(action-brain): wire entity linking to GBrain pages in morning brief (GIT-177, v0.13.6)",
+      "test(action-brain): regression tests for stale lock reclaim (GIT-46, v0.13.5)",
+      "feat(action-brain): commitment tracking extension v0.10.0"
+    ],
+    "areas": {
+      "sync": 6,
+      "action-brain": 9,
+      "doctor": 2,
+      "entities": 1
+    }
+  },
+  {
+    "login": "orendi84",
+    "commitCount": 0,
+    "prCount": 11,
+    "expertise": [
+      "config",
+      "test",
+      "export",
+      "list_pages",
+      "db",
+      "migrate"
+    ],
+    "recentActivity": [
+      "test(e2e): isolate HOME in Setup Journey + Init Edge Cases blocks",
+      "fix(migrations): bump v0.12.0 backfill timeout from 10min to 30min",
+      "test(home-isolation): assert homedir() contract instead of '/tmp/' sentinel",
+      "fix: validateSlug should only reject `..` as a path component",
+      "v0.22.8.0 fix: harden trigger function search_path (advisor lint 0011)"
+    ],
+    "areas": {
+      "list_pages": 1,
+      "test": 2,
+      "config": 4,
+      "db": 1,
+      "migrate": 1,
+      "export": 2,
+      "e2e": 1,
+      "migrations": 1,
+      "database": 1,
+      "home-isolation": 1,
+      "frontend": 1,
+      "search": 1
+    }
+  },
+  {
+    "login": "brandonlipman",
+    "commitCount": 0,
+    "prCount": 10,
+    "expertise": [
+      "doctor",
+      "config",
+      "connection-manager",
+      "cli",
+      "engines",
+      "sync"
+    ],
+    "recentActivity": [
+      "fix(extract): default --dir to configured brain dir, not cwd",
+      "fix(migrations): v0_29_1 backfill misses connect() and uses BEGIN/COMMIT outside transaction",
+      "docs: add tailnet HTTPS recipe",
+      "fix(doctor): use autoDetectSkillsDir so OpenClaw workspaces are reachable",
+      "fix(init): --help should not mutate config or scan filesystem"
+    ],
+    "areas": {
+      "doctor": 2,
+      "connection-manager": 1,
+      "cli": 1,
+      "engines": 1,
+      "sync": 1,
+      "extract": 1,
+      "config": 2,
+      "migrations": 1,
+      "database": 1,
+      "providers": 1,
+      "api": 1,
+      "init": 1
+    }
+  },
+  {
+    "login": "rafaelreis-r",
+    "commitCount": 0,
+    "prCount": 9,
+    "expertise": [
+      "config",
+      "search",
+      "embeddings",
+      "security",
+      "auth",
+      "api"
+    ],
+    "recentActivity": [
+      "feat(schema): v33 migration recreates FTS triggers with configurable language (2/3)",
+      "feat(auth): end-to-end source pinning for OAuth clients and API keys",
+      "feat(cli): add 'gbrain reindex-search-vector' command (3/3)",
+      "feat(oauth): per-client default source pinning",
+      "feat(embed): support local models + configurable dims/cost via GBRAIN_EMBED_*"
+    ],
+    "areas": {
+      "mcp": 1,
+      "search": 3,
+      "config": 6,
+      "embeddings": 3,
+      "auth": 2,
+      "security": 3,
+      "api": 2,
+      "schema": 1,
+      "database": 1,
+      "cli": 1,
+      "oauth": 1,
+      "embed": 1
+    }
+  },
+  {
+    "login": "notjbg",
+    "commitCount": 0,
+    "prCount": 8,
+    "expertise": [
+      "embeddings",
+      "autopilot",
+      "config",
+      "engines",
+      "engine",
+      "db"
+    ],
+    "recentActivity": [
+      "fix(autopilot): cd into --repo so Bun auto-loads brain/.env",
+      "perf(engines): exclude embedding column from getChunks SELECT",
+      "fix(engines): run pending migrations before schema.sql snapshot on upgrade paths",
+      "fix(install): mark src/cli.ts executable so bin symlink works after bun install (closes #388)",
+      "fix(autopilot): use engine.reconnect() so DB health check doesn't wipe saved config"
+    ],
+    "areas": {
+      "engine": 1,
+      "embeddings": 2,
+      "db": 1,
+      ": sync skills": 1,
+      "sync": 1,
+      "autopilot": 2,
+      "config": 2,
+      "engines": 2,
+      "database": 1,
+      "install": 1,
+      "doctor": 1
+    }
+  },
+  {
+    "login": "JiayuuWang",
+    "commitCount": 0,
+    "prCount": 8,
+    "expertise": [
+      "database",
+      "export",
+      "doctor",
+      "entities",
+      "mcp",
+      "schema"
+    ],
+    "recentActivity": [
+      "fix(schema): add SET search_path to update_page_search_vector trigger",
+      "fix: prevent concurrent apply-migrations races via DB advisory lock",
+      "fix(extract): skip _-prefixed directories in FS walker (#202)",
+      "fix(postgres-engine): run migrations before SCHEMA_SQL in initSchema()",
+      "fix(put_page): clear error for uppercase slugs before DB call (#200)"
+    ],
+    "areas": {
+      "database": 4,
+      "doctor": 1,
+      "export": 2,
+      "entities": 1,
+      "mcp": 1,
+      "schema": 1,
+      "embeddings": 1,
+      "search": 1,
+      "extract": 1,
+      "postgres-engine": 1,
+      "put_page": 1
+    }
+  },
+  {
+    "login": "mgunnin",
+    "commitCount": 0,
+    "prCount": 6,
+    "expertise": [
+      "embeddings",
+      "sync",
+      "ai/embed",
+      "doctor",
+      "database",
+      "skills"
+    ],
+    "recentActivity": [
+      "fix(ai/embed): recognize OpenAI 'maximum request size' error so recursive halving fires",
+      "fix(sync): skip 'git pull' silently when repo has no upstream",
+      "fix(doctor): skip pgvector + jsonb_integrity cleanly on PGLite (75→100 health)",
+      "fix(skills): broaden RESOLVER triggers — 37 routing-eval misses → 0 (100% top-1 accuracy)",
+      "fix(recipes/openai): add max_batch_tokens to embedding touchpoint"
+    ],
+    "areas": {
+      "sync": 2,
+      "ai/embed": 1,
+      "embeddings": 3,
+      "doctor": 1,
+      "database": 1,
+      "skills": 1,
+      "recipes/openai": 1,
+      "security": 1,
+      "providers": 1
+    }
+  },
+  {
+    "login": "vincedk-alt",
+    "commitCount": 0,
+    "prCount": 6,
+    "expertise": [
+      "audit",
+      "config",
+      "tests",
+      "embeddings",
+      "providers",
+      "init"
+    ],
+    "recentActivity": [
+      "fix(tests): raise per-shard cap 600s → 1200s + rename WEDGED → OVERTIME",
+      "Make embedding vector dimension configurable + add LM Studio recipe",
+      "fix(init): seed resolveAIOptions from loadConfig() (closes #203)",
+      "feat(audit): consolidate audit-log substrate behind a shared factory",
+      "feat(doctor): child-table orphan detection (closes #1063)"
+    ],
+    "areas": {
+      "audit": 2,
+      "tests": 1,
+      "embeddings": 1,
+      "providers": 1,
+      "config": 2,
+      "init": 1,
+      "doctor": 1
+    }
+  },
+  {
+    "login": "panda850819",
+    "commitCount": 0,
+    "prCount": 6,
+    "expertise": [
+      "security",
+      "api",
+      "config",
+      "oauth",
+      "auth",
+      "autopilot"
+    ],
+    "recentActivity": [
+      "feat(auth): add --redirect-uri + --token-endpoint-auth-method to register-client",
+      "feat(autopilot): allow GBRAIN_AUTOPILOT_MAX_RSS_MB env override for worker RSS watchdog",
+      "feat(search): --source filter on search + query ops (closes #784)",
+      "feat(orphans): add GBRAIN_ORPHAN_EXCLUDE_FIRST_SEGMENTS env overlay for first-segment exclusions",
+      "fix(http): bridge ChatGPT MCP connector + Claude confidential-client OAuth"
+    ],
+    "areas": {
+      "oauth": 1,
+      "security": 3,
+      "api": 3,
+      "auth": 1,
+      "autopilot": 1,
+      "supervisor": 1,
+      "config": 2,
+      "search": 1,
+      "orphans": 1,
+      "http": 1,
+      "mcp": 1
+    }
+  },
+  {
+    "login": "sharziki",
+    "commitCount": 0,
+    "prCount": 6,
+    "expertise": [
+      "export",
+      "extract",
+      "embeddings",
+      "autopilot",
+      "config",
+      "put"
+    ],
+    "recentActivity": [
+      "fix: log embedding failures and fix O(n²) chunk lookup in embedPage",
+      "fix(autopilot): cancel the between-cycle sleep on SIGTERM/SIGINT (#204)",
+      "fix: redact sensitive values in `config set` confirmation output",
+      "fix(put): lowercase caller-supplied slug in importFromContent (#200)",
+      "fix: use `isAbsolute()` for GBRAIN_HOME validation to support Windows paths"
+    ],
+    "areas": {
+      "extract": 1,
+      "export": 2,
+      "embeddings": 1,
+      "autopilot": 1,
+      "config": 1,
+      "put": 1
+    }
+  },
+  {
+    "login": "ArshyaAI",
+    "commitCount": 0,
+    "prCount": 6,
+    "expertise": [
+      "mcp",
+      "database",
+      "doctor",
+      "config",
+      "security",
+      "entities"
+    ],
+    "recentActivity": [
+      "Fix source config federation health",
+      "fix: return clean auth failures for invalid MCP bearer tokens",
+      "[codex] Document persistent agent install paths",
+      "fix: align resolver routing fixtures",
+      "fix: embed stale chunks by page identity"
+    ],
+    "areas": {
+      "mcp": 2,
+      "database": 1,
+      "doctor": 1,
+      "config": 1,
+      "security": 1,
+      "entities": 1,
+      "embeddings": 1
+    }
+  },
+  {
+    "login": "mvanhorn",
+    "commitCount": 0,
+    "prCount": 6,
+    "expertise": [
+      "database",
+      "upgrade",
+      "orphans",
+      "doctor",
+      "mcp",
+      "api"
+    ],
+    "recentActivity": [
+      "feat: SQLite engine, third backend alongside PGLite and Supabase",
+      "fix(orphans): exclude soft-deleted pages and inbound links from soft-deleted sources (closes #1021)",
+      "fix(doctor): resolve whoknows fixture from module location, not cwd (closes #969)",
+      "fix: resolve gbrain CLI path in autopilot wrapper",
+      "fix: use typed request schemas for MCP server handler registration"
+    ],
+    "areas": {
+      "upgrade": 1,
+      "database": 2,
+      "orphans": 1,
+      "doctor": 1,
+      "mcp": 1,
+      "api": 1
+    }
+  },
+  {
+    "login": "chengzehsu",
+    "commitCount": 0,
+    "prCount": 5,
+    "expertise": [
+      "embed",
+      "security",
+      "embeddings",
+      "throttle",
+      "chunker",
+      "cjk"
+    ],
+    "recentActivity": [
+      "fix(embed): clamp chunks to 8100 tokens before OpenAI call",
+      "fix(throttle): use /proc/meminfo MemAvailable on Linux",
+      "fix(chunker): CJK-aware recursive prose chunker (closes #648)",
+      "feat(exports): add ./enrichment to package.json exports map",
+      "feat(submit_job): pass idempotency_key through MCP op to queue"
+    ],
+    "areas": {
+      "embed": 1,
+      "security": 1,
+      "embeddings": 1,
+      "throttle": 1,
+      "chunker": 1,
+      "cjk": 1,
+      "exports": 1,
+      "export": 1,
+      "submit_job": 1,
+      "mcp": 1,
+      "config": 1
+    }
+  },
+  {
+    "login": "knee5",
+    "commitCount": 0,
+    "prCount": 5,
+    "expertise": [
+      "serve-http",
+      "api",
+      "access",
+      "config",
+      "migrations",
+      "database"
+    ],
+    "recentActivity": [
+      "feat(access): pluggable tier-based content filter primitive",
+      "feat(serve-http): GBRAIN_TRUST_PROXY env var + Supabase deploy docs",
+      "fix(migrations): cold-start robustness in apply-migrations + v0.29.1 orchestrator",
+      "fix: markdown parsing bugs affecting wiki-style content",
+      "fix(serve-http): production hardening for PaaS proxies + DCR rate limiter + Supabase pool docs"
+    ],
+    "areas": {
+      "access": 1,
+      "serve-http": 2,
+      "api": 2,
+      "config": 1,
+      "migrations": 1,
+      "database": 1,
+      "export": 1
+    }
+  }
+]
