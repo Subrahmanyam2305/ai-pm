@@ -1,0 +1,244 @@
+{
+  "sprint": {
+    "id": "sprint-1778970965432",
+    "name": "Auto-Generated Sprint",
+    "goal": "Address 0 bugs and deliver 10 features",
+    "tickets": [
+      "feat-issue-377",
+      "feat-issue-237",
+      "feat-issue-326",
+      "feat-issue-1059",
+      "feat-issue-295",
+      "feat-issue-384",
+      "feat-issue-1008",
+      "feat-issue-1148",
+      "feat-issue-155",
+      "feat-issue-252"
+    ],
+    "startDate": "2026-05-16T22:36:05.432Z",
+    "endDate": "2026-05-30T22:36:05.432Z",
+    "generatedAt": "2026-05-16T22:36:05.432Z"
+  },
+  "tickets": [
+    {
+      "id": "feat-issue-377",
+      "title": "The performance when testing on very small dataset",
+      "description": "# The performance when testing on very small dataset\n\n**State**: open | **Labels**: none\n**Author**: XuqianRen | **Comments**: 2\n\nHi,\r\n\r\nThank you for your excellent work. When I tested Gaussian splat",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "HrsPythonix",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "The performance when testing on very small dataset",
+          "url": "https://github.com/graphdeco-inria/gaussian-splatting/issues/377",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 2 comments",
+      "agentPrompt": "## Task: The performance when testing on very small dataset\n\n### Context\n# The performance when testing on very small dataset\n\n**State**: open | **Labels**: none\n**Author**: XuqianRen | **Comments**: 2\n\nHi,\r\n\r\nThank you for your excellent work. When I tested Gaussian splatting with my own small volume datasets that captured one object and only contained around 40 frames in the dataset, I found the rendered test frame rendered badly. Will this be caused by the current parameters not fitting the small volume dataset? If yes, what kinds of parameters can I adjust to fit\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/graphdeco-inria/gaussian-splatting/issues/377\n",
+      "createdAt": "2026-05-16T22:36:05.432Z"
+    },
+    {
+      "id": "feat-issue-237",
+      "title": "Failed to build diff-gaussian-rasterization simple-knn",
+      "description": "# Failed to build diff-gaussian-rasterization simple-knn\n\n**State**: open | **Labels**: none\n**Author**: metalman123456123 | **Comments**: 16\n\nI've tried this on two different computers.  Im following",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "Breadzzone",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "Failed to build diff-gaussian-rasterization simple-knn",
+          "url": "https://github.com/graphdeco-inria/gaussian-splatting/issues/237",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 16 comments",
+      "agentPrompt": "## Task: Failed to build diff-gaussian-rasterization simple-knn\n\n### Context\n# Failed to build diff-gaussian-rasterization simple-knn\n\n**State**: open | **Labels**: none\n**Author**: metalman123456123 | **Comments**: 16\n\nI've tried this on two different computers.  Im following this video \r\n\r\nhttps://www.youtube.com/watch?v=UXtuigy_wYc&t=955s\r\n\r\nI'm really stuck not sure what to do \r\n\r\n(C:\\Users\\Metalman\\anaconda3) C:\\Users\\Metalman>cd gaussian-splatting\r\n\r\n(C:\\Users\\Metalman\\anaconda3) C:\\Users\\Metalman\\gaussian-splatting>SET DISTUTILS_USE_SDK=1\r\n\r\n(C:\\Users\\Metalman\\ana\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/graphdeco-inria/gaussian-splatting/issues/237\n",
+      "createdAt": "2026-05-16T22:36:05.432Z"
+    },
+    {
+      "id": "feat-issue-326",
+      "title": "does the graph rendered by  gaussianView  in sibr_views?",
+      "description": "# does the graph rendered by  gaussianView  in sibr_views?\n\n**State**: open | **Labels**: none\n**Author**: daxue2017 | **Comments**: 0\n\ni need to get the graph data from the program for other system. ",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "jeff999955",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "does the graph rendered by  gaussianView  in sibr_views?",
+          "url": "https://github.com/graphdeco-inria/gaussian-splatting/issues/326",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 0 comments",
+      "agentPrompt": "## Task: does the graph rendered by  gaussianView  in sibr_views?\n\n### Context\n# does the graph rendered by  gaussianView  in sibr_views?\n\n**State**: open | **Labels**: none\n**Author**: daxue2017 | **Comments**: 0\n\ni need to get the graph data from the program for other system. so does the graph rendered by  gaussianView  in sibr_views?\r\nor how to get the image frame from the program sibr_views?\n\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/graphdeco-inria/gaussian-splatting/issues/326\n",
+      "createdAt": "2026-05-16T22:36:05.432Z"
+    },
+    {
+      "id": "feat-issue-1059",
+      "title": "rasterize_gaussians gradient ",
+      "description": "# rasterize_gaussians gradient \n\n**State**: open | **Labels**: none\n**Author**: loongfeili | **Comments**: 1\n\nCan't we use this function `rasterize_gaussians `  to get the gradient of the pose of the ",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "jeff999955",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "rasterize_gaussians gradient ",
+          "url": "https://github.com/graphdeco-inria/gaussian-splatting/issues/1059",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 1 comments",
+      "agentPrompt": "## Task: rasterize_gaussians gradient \n\n### Context\n# rasterize_gaussians gradient \n\n**State**: open | **Labels**: none\n**Author**: loongfeili | **Comments**: 1\n\nCan't we use this function `rasterize_gaussians `  to get the gradient of the pose of the view camera in raster_settings? \r\n\r\nIf I want to do this, is it mathematically derivable?\r\n\r\n\n\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/graphdeco-inria/gaussian-splatting/issues/1059\n",
+      "createdAt": "2026-05-16T22:36:05.432Z"
+    },
+    {
+      "id": "feat-issue-295",
+      "title": "Mixed Camera Sensors & 360 Image Input?",
+      "description": "# Mixed Camera Sensors & 360 Image Input?\n\n**State**: open | **Labels**: none\n**Author**: jeffreyianwilson | **Comments**: 2\n\nFrom the work I've done so far I cannot seem to solve the issue of multipl",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "Breadzzone",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "Mixed Camera Sensors & 360 Image Input?",
+          "url": "https://github.com/graphdeco-inria/gaussian-splatting/issues/295",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 2 comments",
+      "agentPrompt": "## Task: Mixed Camera Sensors & 360 Image Input?\n\n### Context\n# Mixed Camera Sensors & 360 Image Input?\n\n**State**: open | **Labels**: none\n**Author**: jeffreyianwilson | **Comments**: 2\n\nFrom the work I've done so far I cannot seem to solve the issue of multiple camera sensors.  In professional capture we use a combination of Navvis VLX (point cloud, panos and trajectory), DSLR and drone inputs.  Has anyone solved this issue via a Metashape exporter or equivalent?\n\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/graphdeco-inria/gaussian-splatting/issues/295\n",
+      "createdAt": "2026-05-16T22:36:05.432Z"
+    },
+    {
+      "id": "feat-issue-384",
+      "title": "Can I train with an empty room, then test with the same room (but some people inside)?",
+      "description": "# Can I train with an empty room, then test with the same room (but some people inside)?\n\n**State**: open | **Labels**: none\n**Author**: gwxxx | **Comments**: 4\n\n",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "Breadzzone",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "Can I train with an empty room, then test with the same room (but some people inside)?",
+          "url": "https://github.com/graphdeco-inria/gaussian-splatting/issues/384",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 4 comments",
+      "agentPrompt": "## Task: Can I train with an empty room, then test with the same room (but some people inside)?\n\n### Context\n# Can I train with an empty room, then test with the same room (but some people inside)?\n\n**State**: open | **Labels**: none\n**Author**: gwxxx | **Comments**: 4\n\n\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/graphdeco-inria/gaussian-splatting/issues/384\n",
+      "createdAt": "2026-05-16T22:36:05.432Z"
+    },
+    {
+      "id": "feat-issue-1008",
+      "title": "How to build my own .bin file using known camera poses and 3d Pointcloud data?",
+      "description": "# How to build my own .bin file using known camera poses and 3d Pointcloud data?\n\n**State**: open | **Labels**: none\n**Author**: ShenBW | **Comments**: 1\n\nHow can I generate images.bin based on images",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "JonathonLuiten",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "How to build my own .bin file using known camera poses and 3d Pointcloud data?",
+          "url": "https://github.com/graphdeco-inria/gaussian-splatting/issues/1008",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 1 comments",
+      "agentPrompt": "## Task: How to build my own .bin file using known camera poses and 3d Pointcloud data?\n\n### Context\n# How to build my own .bin file using known camera poses and 3d Pointcloud data?\n\n**State**: open | **Labels**: none\n**Author**: ShenBW | **Comments**: 1\n\nHow can I generate images.bin based on images and their corresponding camera poses, cameras.bin based on camera intrinsics, and points3D.bin based on point clouds?\n\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/graphdeco-inria/gaussian-splatting/issues/1008\n",
+      "createdAt": "2026-05-16T22:36:05.432Z"
+    },
+    {
+      "id": "feat-issue-1148",
+      "title": "Please add release tags",
+      "description": "# Please add release tags\n\n**State**: open | **Labels**: none\n**Author**: shumash | **Comments**: 0\n\nKudos on amazing work that's spearheaded so much research!\n\nThis repo is still widely used for rese",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "HrsPythonix",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "Please add release tags",
+          "url": "https://github.com/graphdeco-inria/gaussian-splatting/issues/1148",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 0 comments",
+      "agentPrompt": "## Task: Please add release tags\n\n### Context\n# Please add release tags\n\n**State**: open | **Labels**: none\n**Author**: shumash | **Comments**: 0\n\nKudos on amazing work that's spearheaded so much research!\n\nThis repo is still widely used for research, and to facilitate it our library, NVIDIA Kaolin, has been providing camera converters from your conventions to ours and back [here](https://github.com/NVIDIAGameWorks/kaolin/blob/master/kaolin/render/camera/gsplats.py). However, recent changes to your repository are not backward compatible, an\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/graphdeco-inria/gaussian-splatting/issues/1148\n",
+      "createdAt": "2026-05-16T22:36:05.432Z"
+    },
+    {
+      "id": "feat-issue-155",
+      "title": "Viewer closes as soon as I launch it with my model.",
+      "description": "# Viewer closes as soon as I launch it with my model.\n\n**State**: open | **Labels**: none\n**Author**: jbrennick | **Comments**: 5\n\n I ran a model with some footage I shot, however when I got to the po",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "Breadzzone",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "Viewer closes as soon as I launch it with my model.",
+          "url": "https://github.com/graphdeco-inria/gaussian-splatting/issues/155",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 5 comments",
+      "agentPrompt": "## Task: Viewer closes as soon as I launch it with my model.\n\n### Context\n# Viewer closes as soon as I launch it with my model.\n\n**State**: open | **Labels**: none\n**Author**: jbrennick | **Comments**: 5\n\n I ran a model with some footage I shot, however when I got to the point of viewing it in the viewer It loads and then it closes.  The terminal says \"Could not find the config file 'cfg_args' at C:\\Users\\John\\gaussian-splatting\\data\\livingroom.  Any suggestions would be greatly appreciated.  Thanks so much in advance!\r\n\r\n\n\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/graphdeco-inria/gaussian-splatting/issues/155\n",
+      "createdAt": "2026-05-16T22:36:05.432Z"
+    },
+    {
+      "id": "feat-issue-252",
+      "title": "Inspecting core dump files",
+      "description": "# Inspecting core dump files\n\n**State**: open | **Labels**: none\n**Author**: nicolaihaeni | **Comments**: 1\n\nHi \r\n\r\nThis might be a naive question, but I was wondering how you are inspecting the snaps",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "jeff999955",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "Inspecting core dump files",
+          "url": "https://github.com/graphdeco-inria/gaussian-splatting/issues/252",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 1 comments",
+      "agentPrompt": "## Task: Inspecting core dump files\n\n### Context\n# Inspecting core dump files\n\n**State**: open | **Labels**: none\n**Author**: nicolaihaeni | **Comments**: 1\n\nHi \r\n\r\nThis might be a naive question, but I was wondering how you are inspecting the snapshot_fw/bw.dump files? Is there a way I can do this myself?\r\n\r\nThank you\n\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/graphdeco-inria/gaussian-splatting/issues/252\n",
+      "createdAt": "2026-05-16T22:36:05.432Z"
+    }
+  ]
+}

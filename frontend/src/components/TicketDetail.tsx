@@ -83,10 +83,10 @@ export function TicketDetail({ ticket, contributors, onClose, onMove }: TicketDe
             <p className="text-[13px] text-gray-700 leading-relaxed">{ticket.description}</p>
           </Section>
 
-          {/* AI Reasoning */}
-          <Section title="AI Reasoning">
-            <div className="bg-gradient-to-r from-indigo-50 to-blue-50 border border-indigo-100 rounded-lg p-3">
-              <p className="text-[12px] text-indigo-800 leading-relaxed">{ticket.reasoning}</p>
+          {/* Why this ticket is created? */}
+          <Section title="Why this ticket is created?">
+            <div className="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-100 rounded-lg p-3">
+              <p className="text-[12px] text-amber-900 leading-relaxed">{ticket.reasoning}</p>
             </div>
           </Section>
 
@@ -107,6 +107,17 @@ export function TicketDetail({ ticket, contributors, onClose, onMove }: TicketDe
                     <p className="text-[11px] text-gray-400">{assignee.expertise.slice(0, 3).join(", ")}</p>
                   )}
                 </div>
+              </div>
+            </Section>
+          )}
+
+          {/* Why assigned to this person? */}
+          {ticket.assignee && (
+            <Section title="Why I assigned to this person?">
+              <div className="bg-gradient-to-r from-indigo-50 to-blue-50 border border-indigo-100 rounded-lg p-3">
+                <p className="text-[12px] text-indigo-800 leading-relaxed">
+                  {ticket.assignmentReasoning || `${ticket.assignee} was selected based on expertise overlap with the ticket's domain and contribution history.`}
+                </p>
               </div>
             </Section>
           )}
@@ -156,13 +167,35 @@ export function TicketDetail({ ticket, contributors, onClose, onMove }: TicketDe
               <div className="relative">
                 <button
                   onClick={copyPrompt}
-                  className="absolute top-2 right-2 text-[10px] font-medium px-2 py-1 rounded bg-white/80 hover:bg-white text-gray-500 hover:text-gray-700 border border-gray-200 transition-all"
+                  className="absolute top-2 right-2 text-[10px] font-medium px-2 py-1 rounded bg-white/80 hover:bg-white text-gray-500 hover:text-gray-700 border border-gray-200 transition-all z-10"
                 >
                   {copiedPrompt ? "Copied!" : "Copy"}
                 </button>
-                <pre className="text-[11px] text-gray-700 bg-gray-900 text-gray-300 border border-gray-700 rounded-lg p-4 overflow-x-auto whitespace-pre-wrap font-mono leading-relaxed">
+                <pre className="text-[11px] bg-gray-900 text-gray-300 border border-gray-700 rounded-lg p-4 overflow-x-auto whitespace-pre-wrap font-mono leading-relaxed">
                   {ticket.agentPrompt}
                 </pre>
+              </div>
+
+              {/* Import buttons */}
+              <div className="flex items-center gap-2 mt-3">
+                <button className="flex items-center gap-2 px-3.5 py-2 text-[11px] font-semibold bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-lg hover:from-orange-600 hover:to-orange-700 transition-all shadow-sm">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M4 17l6-6-6-6" /><path d="M12 19h8" />
+                  </svg>
+                  Import in Claude Code
+                </button>
+                <button className="flex items-center gap-2 px-3.5 py-2 text-[11px] font-semibold bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg hover:from-blue-600 hover:to-blue-700 transition-all shadow-sm">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />
+                  </svg>
+                  Cursor
+                </button>
+                <button className="flex items-center gap-2 px-3.5 py-2 text-[11px] font-semibold bg-gradient-to-r from-emerald-500 to-emerald-600 text-white rounded-lg hover:from-emerald-600 hover:to-emerald-700 transition-all shadow-sm">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8" /><path d="M12 17v4" />
+                  </svg>
+                  Codex
+                </button>
               </div>
             </Section>
           )}

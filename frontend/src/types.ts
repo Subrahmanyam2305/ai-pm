@@ -11,6 +11,7 @@ export interface Ticket {
   agentPrompt?: string;
   sources: { type: string; title: string; url?: string; relevance: number }[];
   reasoning: string;
+  assignmentReasoning?: string;
   createdAt: string;
 }
 

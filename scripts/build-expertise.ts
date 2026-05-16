@@ -1,14 +1,18 @@
 /**
  * Build expertise profiles for all contributors by scanning PR/commit/issue pages.
- * Extracts conventional commit scopes, title keywords, and PR volume per area.
- * Outputs enriched contributors.json with top active contributors.
+ * Accepts a repo slug parameter to operate on per-repo directories.
  */
-import { readFileSync, readdirSync, writeFileSync } from "fs";
+import { readFileSync, readdirSync, writeFileSync, existsSync } from "fs";
 import { join } from "path";
 import matter from "gray-matter";
 
-const LINKED_DIR = join(import.meta.dir, "..", "data", "gbrain-linked");
-const CONTRIBUTORS_OUT = join(import.meta.dir, "..", "data", "contributors.json");
+function getLinkedDir(repoSlug: string): string {
+  return join(import.meta.dir, "..", "data", "repos", repoSlug, "gbrain-linked");
+}
+
+function getContributorsOut(repoSlug: string): string {
+  return join(import.meta.dir, "..", "data", "repos", repoSlug, "contributors.json");
+}
 
 interface ContributorProfile {
   login: string;
@@ -22,7 +26,6 @@ interface ContributorProfile {
 }
 
 const SCOPE_REGEX = /^(?:v[\d.]+\s+)?(?:feat|fix|chore|refactor|security|docs|test|rfc|perf|ci|build)\(?([^)]*)\)?[:/]/i;
-const TYPE_REGEX = /^(?:v[\d.]+\s+)?(feat|fix|chore|refactor|security|docs|test|rfc|perf|ci|build)/i;
 
 const KEYWORD_MAP: Record<string, string[]> = {
   sync: ["sync", "git", "pull", "push", "clone", "submodule"],
@@ -49,40 +52,41 @@ function extractAuthorFromBody(content: string): string | null {
 
 function inferAreas(title: string): string[] {
   const areas: string[] = [];
-
-  // Extract conventional commit scope
   const scopeMatch = title.match(SCOPE_REGEX);
   if (scopeMatch && scopeMatch[1]) {
     areas.push(scopeMatch[1].toLowerCase());
   }
-
-  // Check if it's a security-prefixed commit
   if (/^security:/i.test(title)) {
     areas.push("security");
   }
-
-  // Keyword matching
   const lower = title.toLowerCase();
   for (const [area, keywords] of Object.entries(KEYWORD_MAP)) {
     if (keywords.some((kw) => lower.includes(kw))) {
       if (!areas.includes(area)) areas.push(area);
     }
   }
-
   return areas;
 }
 
-function main() {
-  const profiles = new Map<string, ContributorProfile>();
-  const prTitles = new Map<string, string[]>(); // login → recent PR titles
+export function buildExpertise(repoSlug: string) {
+  const linkedDir = getLinkedDir(repoSlug);
+  const contributorsOut = getContributorsOut(repoSlug);
 
-  const files = readdirSync(LINKED_DIR).filter((f) => f.endsWith(".md"));
-  console.log(`[build-expertise] Scanning ${files.length} pages...`);
+  if (!existsSync(linkedDir)) {
+    console.warn(`[build-expertise] Directory not found: ${linkedDir}`);
+    return;
+  }
+
+  const profiles = new Map<string, ContributorProfile>();
+  const prTitles = new Map<string, string[]>();
+
+  const files = readdirSync(linkedDir).filter((f) => f.endsWith(".md"));
+  console.log(`[build-expertise] Scanning ${files.length} pages for ${repoSlug}...`);
 
   for (const file of files) {
     const slug = file.replace(".md", "");
     const type = slug.split("-")[0];
-    const raw = readFileSync(join(LINKED_DIR, file), "utf-8");
+    const raw = readFileSync(join(linkedDir, file), "utf-8");
 
     let title = "";
     try {
@@ -95,8 +99,6 @@ function main() {
 
     const author = extractAuthorFromBody(raw);
     if (!author || author.length < 2) continue;
-
-    // Skip bot-like co-author lines
     if (author.includes("@") || author.includes("noreply")) continue;
 
     if (!profiles.has(author)) {
@@ -132,7 +134,6 @@ function main() {
     }
   }
 
-  // Rank contributors by PR count
   const ranked = [...profiles.values()]
     .filter((p) => p.prCount >= 3)
     .sort((a, b) => b.prCount - a.prCount)
@@ -140,23 +141,18 @@ function main() {
 
   console.log(`[build-expertise] Found ${profiles.size} unique authors, keeping top ${ranked.length}`);
 
-  // Derive expertise from areas
   for (const profile of ranked) {
     const sortedAreas = Object.entries(profile.areas)
       .sort((a, b) => b[1] - a[1])
       .slice(0, 6);
-
     profile.expertise = sortedAreas.map(([area]) => area);
     profile.recentActivity = prTitles.get(profile.login)!.slice(-5);
-
-    console.log(
-      `  ${profile.login} (${profile.prCount} PRs): ${profile.expertise.join(", ") || "general"}`
-    );
+    console.log(`  ${profile.login} (${profile.prCount} PRs): ${profile.expertise.join(", ") || "general"}`);
   }
 
-  // Try to preserve avatars from existing contributors.json
+  // Preserve avatars from existing file
   try {
-    const existing = JSON.parse(readFileSync(CONTRIBUTORS_OUT, "utf-8"));
+    const existing = JSON.parse(readFileSync(contributorsOut, "utf-8"));
     const avatarMap = new Map<string, string>();
     for (const c of existing) {
       if (c.avatar) avatarMap.set(c.login, c.avatar);
@@ -168,7 +164,6 @@ function main() {
     }
   } catch {}
 
-  // Output
   const output = ranked.map((p) => ({
     login: p.login,
     avatar: p.avatar || undefined,
@@ -179,8 +174,12 @@ function main() {
     areas: p.areas,
   }));
 
-  writeFileSync(CONTRIBUTORS_OUT, JSON.stringify(output, null, 2));
-  console.log(`\n[build-expertise] Written ${output.length} contributors to ${CONTRIBUTORS_OUT}`);
+  writeFileSync(contributorsOut, JSON.stringify(output, null, 2));
+  console.log(`\n[build-expertise] Written ${output.length} contributors to ${contributorsOut}`);
 }
 
-main();
+// CLI entrypoint
+if (import.meta.main) {
+  const repoSlug = process.argv[2] || "garrytan_gbrain";
+  buildExpertise(repoSlug);
+}

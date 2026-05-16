@@ -7,12 +7,14 @@ import { timelineRoutes } from "./routes/timeline";
 import { generateRoutes } from "./routes/generate";
 import { searchRoutes } from "./routes/search";
 import { graphRoutes } from "./routes/graph";
+import { reposRoutes } from "./routes/repos";
 
 const app = new Hono();
 
 app.use("/*", cors());
 
 // API routes
+app.route("/api/repos", reposRoutes);
 app.route("/api/board", boardRoutes);
 app.route("/api/tickets", ticketRoutes);
 app.route("/api/timeline", timelineRoutes);

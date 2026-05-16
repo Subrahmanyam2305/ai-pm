@@ -1,0 +1,28 @@
+[
+  {
+    "slug": "garrytan_gbrain",
+    "repo": "garrytan/gbrain",
+    "status": "ready",
+    "ingestedAt": "2026-05-16T19:38:15.742Z",
+    "counts": {
+      "issues": 346,
+      "prs": 734,
+      "commits": 188,
+      "contributors": 20
+    }
+  },
+  {
+    "slug": "graphdeco-inria_gaussian-splatting",
+    "repo": "graphdeco-inria/gaussian-splatting",
+    "status": "ready",
+    "ingestedAt": "2026-05-16T22:34:17.601Z",
+    "counts": {
+      "issues": 1212,
+      "prs": 109,
+      "commits": 200,
+      "contributors": 12,
+      "docs": 1,
+      "total": 1534
+    }
+  }
+]

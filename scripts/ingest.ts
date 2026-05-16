@@ -10,56 +10,49 @@ import type { IngestedPage, Contributor } from "../server/types";
 import { writeFile, mkdir } from "fs/promises";
 import { join } from "path";
 
-async function main() {
-  console.log("=== AI PM Ingestion Pipeline ===\n");
+export async function runIngestion(targetRepo: string) {
+  const [owner, repo] = targetRepo.split("/");
+  if (!owner || !repo) throw new Error(`Invalid repo format: "${targetRepo}". Expected "owner/repo".`);
+
+  const repoSlug = `${owner}_${repo}`;
+  console.log(`=== AI PM Ingestion Pipeline: ${targetRepo} ===\n`);
 
   const allPages: IngestedPage[] = [];
   let contributors: Contributor[] = [];
 
-  // Ingest from GitHub
-  const issues = await ingestIssues();
+  const issues = await ingestIssues(owner, repo);
   allPages.push(...issues);
 
-  const prs = await ingestPRs();
+  const prs = await ingestPRs(owner, repo);
   allPages.push(...prs);
 
-  const commits = await ingestCommits();
+  const commits = await ingestCommits(owner, repo);
   allPages.push(...commits);
 
-  const { pages: contribPages, contributors: contribs } =
-    await ingestContributors();
+  const { pages: contribPages, contributors: contribs } = await ingestContributors(owner, repo);
   allPages.push(...contribPages);
   contributors = contribs;
 
-  const readmePages = await ingestReadme();
+  const readmePages = await ingestReadme(owner, repo);
   allPages.push(...readmePages);
 
   console.log(`\n[ingest] Total pages: ${allPages.length}`);
-  console.log(
-    `  Issues: ${issues.length}, PRs: ${prs.length}, Commits: ${commits.length}`
-  );
-  console.log(
-    `  Contributors: ${contribs.length}, Docs: ${readmePages.length}`
-  );
+  console.log(`  Issues: ${issues.length}, PRs: ${prs.length}, Commits: ${commits.length}`);
+  console.log(`  Contributors: ${contribs.length}, Docs: ${readmePages.length}`);
 
-  // Save as markdown
-  await savePages(allPages);
+  await savePages(allPages, repoSlug);
+  await exportForGBrain(allPages, repoSlug);
 
-  // Export for GBrain
-  await exportForGBrain(allPages);
-
-  // Save contributors JSON
-  const dataDir = join(import.meta.dir, "..", "data");
-  await mkdir(dataDir, { recursive: true });
+  const repoDir = join(import.meta.dir, "..", "data", "repos", repoSlug);
+  await mkdir(repoDir, { recursive: true });
   await writeFile(
-    join(dataDir, "contributors.json"),
+    join(repoDir, "contributors.json"),
     JSON.stringify(contributors, null, 2)
   );
 
-  // Save summary
   const summary = {
     ingestedAt: new Date().toISOString(),
-    repo: process.env.TARGET_REPO || "garrytan/gbrain",
+    repo: targetRepo,
     counts: {
       issues: issues.length,
       prs: prs.length,
@@ -69,13 +62,17 @@ async function main() {
       total: allPages.length,
     },
   };
-  await writeFile(join(dataDir, "ingest-summary.json"), JSON.stringify(summary, null, 2));
+  await writeFile(join(repoDir, "ingest-summary.json"), JSON.stringify(summary, null, 2));
 
   console.log("\n=== Ingestion Complete ===");
-  console.log(`Pages saved to data/pages/`);
-  console.log(`GBrain export at data/gbrain-export/`);
-  console.log(`\nTo import into GBrain:`);
-  console.log(`  cd data/gbrain-export && for f in *.md; do gbrain put "\${f%.md}" < "$f"; done`);
+  console.log(`Pages saved to data/repos/${repoSlug}/pages/`);
+  console.log(`GBrain export at data/repos/${repoSlug}/gbrain-export/`);
+
+  return { repoSlug, summary };
 }
 
-main().catch(console.error);
+// CLI entrypoint
+if (import.meta.main) {
+  const targetRepo = process.argv[2] || process.env.TARGET_REPO || "garrytan/gbrain";
+  runIngestion(targetRepo).catch(console.error);
+}

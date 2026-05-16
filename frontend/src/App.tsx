@@ -8,6 +8,14 @@ import { Sidebar } from "./components/Sidebar";
 
 type View = "board" | "graph";
 
+interface RepoEntry {
+  slug: string;
+  repo: string;
+  status: "ready" | "ingesting" | "error";
+  ingestedAt?: string;
+  error?: string;
+}
+
 export default function App() {
   const [board, setBoard] = useState<BoardState>({
     sprints: [],
@@ -17,15 +25,86 @@ export default function App() {
   const [view, setView] = useState<View>("board");
   const [selectedTicket, setSelectedTicket] = useState<Ticket | null>(null);
   const [generating, setGenerating] = useState(false);
+  const [repos, setRepos] = useState<RepoEntry[]>([]);
+  const [selectedRepo, setSelectedRepo] = useState("garrytan_gbrain");
+  const [addingRepo, setAddingRepo] = useState(false);
 
-  const fetchBoard = useCallback(async () => {
+  const fetchRepos = useCallback(async () => {
     try {
-      const res = await fetch("/api/board");
-      if (res.ok) setBoard(await res.json());
+      const res = await fetch("/api/repos");
+      if (res.ok) {
+        const data = await res.json();
+        setRepos(data);
+      }
     } catch {}
   }, []);
 
+  const fetchBoard = useCallback(async () => {
+    try {
+      const res = await fetch(`/api/board?repo=${selectedRepo}`);
+      if (res.ok) setBoard(await res.json());
+    } catch {}
+  }, [selectedRepo]);
+
+  useEffect(() => { fetchRepos(); }, [fetchRepos]);
   useEffect(() => { fetchBoard(); }, [fetchBoard]);
+
+  const handleSelectRepo = (slug: string) => {
+    setSelectedRepo(slug);
+    setSelectedTicket(null);
+  };
+
+  const handleAddRepo = async (repoName: string) => {
+    setAddingRepo(true);
+    try {
+      const res = await fetch("/api/repos/ingest", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ repo: repoName }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        await fetchRepos();
+        setSelectedRepo(data.slug);
+        pollRepoStatus(data.slug);
+      }
+    } finally {
+      setAddingRepo(false);
+    }
+  };
+
+  const handleDeleteRepo = async (slug: string) => {
+    try {
+      const res = await fetch(`/api/repos/${slug}`, { method: "DELETE" });
+      if (res.ok) {
+        await fetchRepos();
+        if (selectedRepo === slug) {
+          const remaining = repos.filter((r) => r.slug !== slug);
+          setSelectedRepo(remaining[0]?.slug || "");
+        }
+      }
+    } catch {}
+  };
+
+  const pollRepoStatus = (slug: string) => {
+    const interval = setInterval(async () => {
+      try {
+        const res = await fetch(`/api/repos/${slug}/status`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.status === "ready" || data.status === "error") {
+            clearInterval(interval);
+            await fetchRepos();
+            if (data.status === "ready") {
+              fetchBoard();
+            }
+          }
+        }
+      } catch {
+        clearInterval(interval);
+      }
+    }, 5000);
+  };
 
   const handleGenerate = async () => {
     setGenerating(true);
@@ -33,7 +112,7 @@ export default function App() {
       const res = await fetch("/api/generate/sprint", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ maxTickets: 10, includeAgentPrompts: true }),
+        body: JSON.stringify({ maxTickets: 10, includeAgentPrompts: true, repo: selectedRepo }),
       });
       if (res.ok) await fetchBoard();
     } finally {
@@ -69,6 +148,12 @@ export default function App() {
           sprint={board.sprints[0]}
           contributors={board.contributors}
           ticketCount={board.tickets.length}
+          repos={repos}
+          selectedRepo={selectedRepo}
+          onSelectRepo={handleSelectRepo}
+          onAddRepo={handleAddRepo}
+          onDeleteRepo={handleDeleteRepo}
+          addingRepo={addingRepo}
         />
         <main className="flex-1 overflow-hidden">
           {view === "board" ? (
@@ -78,7 +163,7 @@ export default function App() {
               onMoveTicket={handleMoveTicket}
             />
           ) : (
-            <Graph3D />
+            <Graph3D repoSlug={selectedRepo} />
           )}
         </main>
       </div>

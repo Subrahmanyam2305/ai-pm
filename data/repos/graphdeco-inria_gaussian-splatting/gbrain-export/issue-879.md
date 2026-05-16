@@ -1,0 +1,24 @@
+---
+title: Question about obtaining exponential falloff multiplied to alpha
+type: issue
+tags:
+  - issue
+---
+# Question about obtaining exponential falloff multiplied to alpha
+
+**State**: closed | **Labels**: none
+**Author**: cmh1027 | **Comments**: 1
+
+```
+// Resample using conic matrix (cf. "Surface 
+// Splatting" by Zwicker et al., 2001)
+float2 xy = collected_xy[j];
+float2 d = { xy.x - pixf.x, xy.y - pixf.y };
+float4 con_o = collected_conic_opacity[j];
+float power = -0.5f * (con_o.x * d.x * d.x + con_o.z * d.y * d.y) - con_o.y * d.x * d.y;
+if (power > 0.0f)
+	continue;
+```
+
+![image](https://github.com/graphdeco-inria/gaussian-splatting/assets/22341329/0c017878-1014-4a73-965c-007df15a5d68)
+The code to obtain exponential falloff is somewhat confusing compared to the paper. It seems that d.x and d.y corresponds to (x-μx) and (y-μy). Then what do con_o.x and con_o.z, and following con_o.y * d.x * d.y stand for?

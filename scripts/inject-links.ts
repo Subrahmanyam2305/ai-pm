@@ -1,20 +1,21 @@
 /**
  * Link Injection Script
  * 
- * Processes all exported GBrain pages and injects [[wikilinks]] based on:
- * - PRs referencing issues (fixes #123, closes #456, related to #789)
- * - Commits referencing PRs (via branch names or PR numbers in messages)
- * - All pages referencing their author as [[contributor-<login>]]
- * - Issues/PRs mentioning other issues by number
- * - Commits linked to their author
+ * Processes all exported GBrain pages and injects [[wikilinks]].
+ * Accepts a repo slug parameter to operate on per-repo directories.
  */
 
 import { readdir, readFile, writeFile, mkdir } from "fs/promises";
 import { join } from "path";
 import matter from "gray-matter";
 
-const EXPORT_DIR = join(import.meta.dir, "..", "data", "gbrain-export");
-const LINKED_DIR = join(import.meta.dir, "..", "data", "gbrain-linked");
+function getExportDir(repoSlug: string): string {
+  return join(import.meta.dir, "..", "data", "repos", repoSlug, "gbrain-export");
+}
+
+function getLinkedDir(repoSlug: string): string {
+  return join(import.meta.dir, "..", "data", "repos", repoSlug, "gbrain-linked");
+}
 
 interface PageMeta {
   slug: string;
@@ -28,13 +29,13 @@ interface PageMeta {
   body: string;
 }
 
-async function loadAllExported(): Promise<PageMeta[]> {
-  const files = await readdir(EXPORT_DIR);
+async function loadAllExported(exportDir: string): Promise<PageMeta[]> {
+  const files = await readdir(exportDir);
   const pages: PageMeta[] = [];
 
   for (const file of files) {
     if (!file.endsWith(".md")) continue;
-    const raw = await readFile(join(EXPORT_DIR, file), "utf-8");
+    const raw = await readFile(join(exportDir, file), "utf-8");
     const { data, content } = matter(raw);
     pages.push({
       slug: file.replace(".md", ""),
@@ -94,11 +95,14 @@ function extractMentions(text: string): string[] {
   return [...mentions];
 }
 
-async function main() {
-  console.log("=== Link Injection ===\n");
+export async function injectLinks(repoSlug: string) {
+  const exportDir = getExportDir(repoSlug);
+  const linkedDir = getLinkedDir(repoSlug);
 
-  await mkdir(LINKED_DIR, { recursive: true });
-  const pages = await loadAllExported();
+  console.log(`=== Link Injection: ${repoSlug} ===\n`);
+
+  await mkdir(linkedDir, { recursive: true });
+  const pages = await loadAllExported(exportDir);
 
   const issuesByNumber = new Map<number, string>();
   const prsByNumber = new Map<number, string>();
@@ -124,43 +128,35 @@ async function main() {
   for (const page of pages) {
     const links = new Set<string>();
 
-    // Link to author
     if (page.author) {
       const authorSlug = `contributor-${page.author}`;
-      if (contributorSlugs.has(authorSlug)) {
-        links.add(authorSlug);
-      }
+      if (contributorSlugs.has(authorSlug)) links.add(authorSlug);
     }
 
-    // Extract issue references from body
     const issueRefs = extractIssueRefs(page.body);
     for (const num of issueRefs) {
       const slug = issuesByNumber.get(num);
       if (slug && slug !== page.slug) links.add(slug);
     }
 
-    // Extract PR references from body
     const prRefs = extractPRRefs(page.body);
     for (const num of prRefs) {
       const slug = prsByNumber.get(num);
       if (slug && slug !== page.slug) links.add(slug);
     }
 
-    // Extract @mentions → contributor links
     const mentions = extractMentions(page.body);
     for (const m of mentions) {
       const slug = `contributor-${m}`;
       if (contributorSlugs.has(slug)) links.add(slug);
     }
 
-    // PRs: link to issues they likely fix (from title patterns)
     if (page.type === "pr") {
       const titleRefs = extractIssueRefs(page.title);
       for (const num of titleRefs) {
         const slug = issuesByNumber.get(num);
         if (slug) links.add(slug);
       }
-      // PR title pattern: "fix: <description> (#123)"
       const prTitlePR = extractPRRefs(page.title);
       for (const num of prTitlePR) {
         const slug = issuesByNumber.get(num) || prsByNumber.get(num);
@@ -168,7 +164,6 @@ async function main() {
       }
     }
 
-    // Commits: link to PRs referenced in commit message
     if (page.type === "commit") {
       const commitPRRefs = extractPRRefs(page.title + "\n" + page.body);
       for (const num of commitPRRefs) {
@@ -182,9 +177,7 @@ async function main() {
       }
     }
 
-    // Build the linked content
     let linkedBody = page.body;
-
     if (links.size > 0) {
       linkedBody += "\n\n---\n\n## Related\n\n";
       for (const slug of links) {
@@ -193,8 +186,7 @@ async function main() {
       totalLinks += links.size;
     }
 
-    // Write the linked page
-    const raw = await readFile(join(EXPORT_DIR, `${page.slug}.md`), "utf-8");
+    const raw = await readFile(join(exportDir, `${page.slug}.md`), "utf-8");
     const { data } = matter(raw);
 
     const frontmatter: Record<string, unknown> = {};
@@ -203,24 +195,16 @@ async function main() {
     }
 
     const output = matter.stringify(linkedBody, frontmatter);
-    await writeFile(join(LINKED_DIR, `${page.slug}.md`), output);
+    await writeFile(join(linkedDir, `${page.slug}.md`), output);
   }
 
   console.log(`Total wikilinks injected: ${totalLinks}`);
   console.log(`Average links per page: ${(totalLinks / pages.length).toFixed(1)}`);
-  console.log(`\nLinked pages written to: ${LINKED_DIR}`);
-
-  // Print breakdown
-  const linksByType = new Map<string, number>();
-  for (const page of pages) {
-    const body = await readFile(join(LINKED_DIR, `${page.slug}.md`), "utf-8");
-    const count = (body.match(/\[\[/g) || []).length;
-    linksByType.set(page.type, (linksByType.get(page.type) || 0) + count);
-  }
-  console.log("\nLinks by source type:");
-  for (const [type, count] of [...linksByType.entries()].sort((a, b) => b[1] - a[1])) {
-    console.log(`  ${type}: ${count} links`);
-  }
+  console.log(`\nLinked pages written to: ${linkedDir}`);
 }
 
-main().catch(console.error);
+// CLI entrypoint
+if (import.meta.main) {
+  const repoSlug = process.argv[2] || "garrytan_gbrain";
+  injectLinks(repoSlug).catch(console.error);
+}

@@ -82,15 +82,16 @@ async function callBedrock(system: string, userMessage: string): Promise<string>
 }
 
 export async function generateSprint(
-  options: GenerateSprintOptions = {}
+  options: GenerateSprintOptions = {},
+  repoSlug: string = "garrytan_gbrain"
 ): Promise<{ sprint: Sprint; tickets: Ticket[] }> {
   const { maxTickets = 10, focusAreas = [], includeAgentPrompts = true } = options;
 
-  const pages = await loadAllPages();
+  const pages = await loadAllPages(repoSlug);
   let contributors: Contributor[] = [];
   try {
     const raw = await readFile(
-      join(import.meta.dir, "..", "data", "contributors.json"),
+      join(import.meta.dir, "..", "data", "repos", repoSlug, "contributors.json"),
       "utf-8"
     );
     contributors = JSON.parse(raw);
@@ -146,7 +147,8 @@ Generate a sprint with up to ${maxTickets} tickets. For each ticket provide:
 - labels: relevant tags
 - storyPoints: fibonacci estimate (1,2,3,5,8,13)
 - sources: array of {type, title, relevance(0-1)} referencing input data
-- reasoning: why this ticket matters now and why this assignee is the right fit
+- reasoning: explain why this ticket was created - what problem or opportunity does it address, why it matters now
+- assignmentReasoning: explain specifically why this person was chosen - what expertise or recent activity makes them the best fit
 ${includeAgentPrompts ? '- agentPrompt: a detailed prompt a coding AI could use to implement this' : ""}
 
 Also provide sprint metadata:
@@ -281,6 +283,13 @@ function generateRuleBased(
       (issue.metadata.assignees as string[])?.[0] ||
       matchContributorByExpertise(issue.title, labels, contributors);
 
+    const assignedContrib = contributors.find((c) => c.login === assignee);
+    const assignmentReasoning = assignedContrib
+      ? `${assignee} has expertise in ${(assignedContrib.expertise || []).slice(0, 3).join(", ") || "general development"} with ${assignedContrib.prCount || assignedContrib.commitCount} contributions, making them well-suited for this ${isBug ? "bug fix" : "feature"}.`
+      : assignee
+        ? `${assignee} was already assigned to this issue on GitHub.`
+        : "No suitable contributor found based on expertise match.";
+
     tickets.push({
       id: `${isBug ? "fix" : "feat"}-${issue.slug}`,
       title: issue.title,
@@ -303,7 +312,8 @@ function generateRuleBased(
           relevance: 1.0,
         },
       ],
-      reasoning: `Open issue with ${issue.metadata.comments || 0} comments`,
+      reasoning: `Open issue with ${issue.metadata.comments || 0} comments. ${labels.length > 0 ? `Tagged with: ${labels.join(", ")}.` : ""} This ticket addresses a real user-reported ${isBug ? "bug" : "need"} that impacts the project.`,
+      assignmentReasoning,
       agentPrompt: generateAgentPrompt(issue),
       createdAt: new Date().toISOString(),
     });
@@ -424,7 +434,8 @@ function extractThemes(messages: string[]): string[] {
 // Run directly
 if (import.meta.main) {
   console.log("=== AI PM Sprint Generation (Bedrock + ZeroEntropy) ===\n");
-  const { sprint, tickets } = await generateSprint();
+  const repoSlug = process.argv[2] || "garrytan_gbrain";
+  const { sprint, tickets } = await generateSprint({}, repoSlug);
   console.log(`\nSprint: ${sprint.name}`);
   console.log(`Goal: ${sprint.goal}`);
   console.log(`\nTickets (${tickets.length}):`);
@@ -434,8 +445,8 @@ if (import.meta.main) {
 
   const { writeFile, mkdir } = await import("fs/promises");
   const { join } = await import("path");
-  const outDir = join(import.meta.dir, "..", "data");
+  const outDir = join(import.meta.dir, "..", "data", "repos", repoSlug);
   await mkdir(outDir, { recursive: true });
   await writeFile(join(outDir, "current-sprint.json"), JSON.stringify({ sprint, tickets }, null, 2));
-  console.log(`\nSaved to data/current-sprint.json`);
+  console.log(`\nSaved to data/repos/${repoSlug}/current-sprint.json`);
 }

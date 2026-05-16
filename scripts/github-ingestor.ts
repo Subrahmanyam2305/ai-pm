@@ -2,27 +2,19 @@ import { Octokit } from "octokit";
 import type { IngestedPage, Contributor } from "../server/types";
 
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || "";
-const TARGET_REPO = process.env.TARGET_REPO || "garrytan/gbrain";
-
-const [owner, repo] = TARGET_REPO.split("/");
-
 const octokit = new Octokit({ auth: GITHUB_TOKEN || undefined });
 
-export async function ingestIssues(): Promise<IngestedPage[]> {
+export async function ingestIssues(owner: string, repo: string): Promise<IngestedPage[]> {
   console.log(`[ingest] Fetching issues from ${owner}/${repo}...`);
   const pages: IngestedPage[] = [];
 
   try {
     const issues = await octokit.paginate(octokit.rest.issues.listForRepo, {
-      owner,
-      repo,
-      state: "all",
-      per_page: 100,
+      owner, repo, state: "all", per_page: 100,
     });
 
     for (const issue of issues) {
       if (issue.pull_request) continue;
-
       pages.push({
         slug: `issue-${issue.number}`,
         type: "issue",
@@ -31,9 +23,7 @@ export async function ingestIssues(): Promise<IngestedPage[]> {
         metadata: {
           number: issue.number,
           state: issue.state,
-          labels: issue.labels.map((l) =>
-            typeof l === "string" ? l : l.name
-          ),
+          labels: issue.labels.map((l) => typeof l === "string" ? l : l.name),
           author: issue.user?.login,
           assignees: issue.assignees?.map((a) => a.login) || [],
           comments: issue.comments,
@@ -45,23 +35,20 @@ export async function ingestIssues(): Promise<IngestedPage[]> {
       });
     }
   } catch (e: unknown) {
-    console.warn(`[ingest] Issues fetch failed (may need GITHUB_TOKEN):`, (e as Error).message);
+    console.warn(`[ingest] Issues fetch failed:`, (e as Error).message);
   }
 
   console.log(`[ingest] Got ${pages.length} issues`);
   return pages;
 }
 
-export async function ingestPRs(): Promise<IngestedPage[]> {
+export async function ingestPRs(owner: string, repo: string): Promise<IngestedPage[]> {
   console.log(`[ingest] Fetching PRs from ${owner}/${repo}...`);
   const pages: IngestedPage[] = [];
 
   try {
     const prs = await octokit.paginate(octokit.rest.pulls.list, {
-      owner,
-      repo,
-      state: "all",
-      per_page: 100,
+      owner, repo, state: "all", per_page: 100,
     });
 
     for (const pr of prs) {
@@ -96,15 +83,13 @@ export async function ingestPRs(): Promise<IngestedPage[]> {
   return pages;
 }
 
-export async function ingestCommits(): Promise<IngestedPage[]> {
+export async function ingestCommits(owner: string, repo: string): Promise<IngestedPage[]> {
   console.log(`[ingest] Fetching commits from ${owner}/${repo}...`);
   const pages: IngestedPage[] = [];
 
   try {
     const commits = await octokit.paginate(octokit.rest.repos.listCommits, {
-      owner,
-      repo,
-      per_page: 100,
+      owner, repo, per_page: 100,
     });
 
     for (const commit of commits.slice(0, 200)) {
@@ -133,7 +118,7 @@ export async function ingestCommits(): Promise<IngestedPage[]> {
   return pages;
 }
 
-export async function ingestContributors(): Promise<{
+export async function ingestContributors(owner: string, repo: string): Promise<{
   pages: IngestedPage[];
   contributors: Contributor[];
 }> {
@@ -143,23 +128,18 @@ export async function ingestContributors(): Promise<{
 
   try {
     const contribs = await octokit.rest.repos.listContributors({
-      owner,
-      repo,
-      per_page: 50,
+      owner, repo, per_page: 50,
     });
 
     for (const c of contribs.data) {
       if (!c.login) continue;
-
-      const contributor: Contributor = {
+      contributors.push({
         login: c.login,
         avatar: c.avatar_url,
         expertise: [],
         recentActivity: [],
         commitCount: c.contributions || 0,
-      };
-      contributors.push(contributor);
-
+      });
       pages.push({
         slug: `contributor-${c.login}`,
         type: "contributor",
@@ -182,23 +162,19 @@ export async function ingestContributors(): Promise<{
   return { pages, contributors };
 }
 
-export async function ingestReadme(): Promise<IngestedPage[]> {
+export async function ingestReadme(owner: string, repo: string): Promise<IngestedPage[]> {
   console.log(`[ingest] Fetching README from ${owner}/${repo}...`);
   const pages: IngestedPage[] = [];
 
   try {
     const { data } = await octokit.rest.repos.getReadme({ owner, repo });
     const content = Buffer.from(data.content, "base64").toString("utf-8");
-
     pages.push({
       slug: "doc-readme",
       type: "doc",
       title: `${owner}/${repo} README`,
       body: content,
-      metadata: {
-        path: data.path,
-        url: data.html_url,
-      },
+      metadata: { path: data.path, url: data.html_url },
       createdAt: new Date().toISOString(),
     });
   } catch (e: unknown) {
@@ -212,7 +188,6 @@ function formatIssueBody(issue: Record<string, unknown>): string {
   const labels = (issue.labels as Array<{ name?: string } | string>)
     .map((l) => (typeof l === "string" ? l : l.name))
     .join(", ");
-
   let body = `# ${issue.title}\n\n`;
   body += `**State**: ${issue.state} | **Labels**: ${labels || "none"}\n`;
   body += `**Author**: ${(issue.user as { login: string })?.login} | **Comments**: ${issue.comments}\n\n`;

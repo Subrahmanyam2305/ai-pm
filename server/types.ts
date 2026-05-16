@@ -11,6 +11,7 @@ export interface Ticket {
   agentPrompt?: string;
   sources: TicketSource[];
   reasoning: string;
+  assignmentReasoning?: string;
   createdAt: string;
   sprintId?: string;
 }

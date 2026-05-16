@@ -1,0 +1,66 @@
+[
+  {
+    "login": "HrsPythonix",
+    "avatar": "https://avatars.githubusercontent.com/u/16586180?v=4",
+    "commitCount": 0,
+    "prCount": 5,
+    "expertise": [],
+    "recentActivity": [
+      "Add sort to ensure right order of properties read from ply file",
+      "Fix spelling error (posititon to position as README said)",
+      "Fix spelling error (posititon to position as README said)",
+      "Dev",
+      "Provide --data_device option to put data on CPU to save VRAM for training"
+    ],
+    "areas": {}
+  },
+  {
+    "login": "jeff999955",
+    "commitCount": 0,
+    "prCount": 3,
+    "expertise": [],
+    "recentActivity": [
+      "Fine tune the behavior of Image loading",
+      "Use gt pose",
+      "Fine tune image loading in Pillow"
+    ],
+    "areas": {}
+  },
+  {
+    "login": "JonathonLuiten",
+    "avatar": "https://avatars.githubusercontent.com/u/23000532?v=4",
+    "commitCount": 2,
+    "prCount": 3,
+    "expertise": [
+      "frontend"
+    ],
+    "recentActivity": [
+      "Fix tensor shape issue with tensorboard images",
+      "Typo in gaussian_renderer.__init__.py",
+      "Added forward pass for depth rendering"
+    ],
+    "areas": {
+      "frontend": 3
+    }
+  },
+  {
+    "login": "Breadzzone",
+    "commitCount": 0,
+    "prCount": 3,
+    "expertise": [
+      "sync",
+      "frontend",
+      "mcp"
+    ],
+    "recentActivity": [
+      "Stabilize Windows conda and CUDA extension setup",
+      "Update submodule pointers for Windows CUDA build flags",
+      "Pin cuda-version to match cudatoolkit on Windows"
+    ],
+    "areas": {
+      "sync": 1,
+      "frontend": 1,
+      "mcp": 1
+    }
+  }
+]

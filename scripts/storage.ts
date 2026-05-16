@@ -3,13 +3,24 @@ import { mkdir, writeFile, readdir, readFile } from "fs/promises";
 import { join } from "path";
 import type { IngestedPage } from "../server/types";
 
-const DATA_DIR = join(import.meta.dir, "..", "data", "pages");
+function getDataDir(repoSlug?: string): string {
+  const base = join(import.meta.dir, "..", "data");
+  if (repoSlug) return join(base, "repos", repoSlug, "pages");
+  return join(base, "pages");
+}
 
-export async function savePages(pages: IngestedPage[]): Promise<void> {
-  await mkdir(DATA_DIR, { recursive: true });
+function getGbrainDir(repoSlug?: string): string {
+  const base = join(import.meta.dir, "..", "data");
+  if (repoSlug) return join(base, "repos", repoSlug, "gbrain-export");
+  return join(base, "gbrain-export");
+}
+
+export async function savePages(pages: IngestedPage[], repoSlug?: string): Promise<void> {
+  const dataDir = getDataDir(repoSlug);
+  await mkdir(dataDir, { recursive: true });
 
   for (const page of pages) {
-    const typeDir = join(DATA_DIR, page.type);
+    const typeDir = join(dataDir, page.type);
     await mkdir(typeDir, { recursive: true });
 
     const raw = {
@@ -20,7 +31,6 @@ export async function savePages(pages: IngestedPage[]): Promise<void> {
       ...page.metadata,
     };
 
-    // Filter out undefined/null values and non-serializable objects
     const frontmatter: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(raw)) {
       if (v !== undefined && v !== null && typeof v !== "function") {
@@ -32,16 +42,17 @@ export async function savePages(pages: IngestedPage[]): Promise<void> {
     await writeFile(join(typeDir, `${page.slug}.md`), content);
   }
 
-  console.log(`[storage] Saved ${pages.length} pages to ${DATA_DIR}`);
+  console.log(`[storage] Saved ${pages.length} pages to ${dataDir}`);
 }
 
-export async function loadAllPages(): Promise<IngestedPage[]> {
+export async function loadAllPages(repoSlug?: string): Promise<IngestedPage[]> {
+  const dataDir = getDataDir(repoSlug);
   const pages: IngestedPage[] = [];
 
   try {
-    const types = await readdir(DATA_DIR);
+    const types = await readdir(dataDir);
     for (const type of types) {
-      const typeDir = join(DATA_DIR, type);
+      const typeDir = join(dataDir, type);
       const files = await readdir(typeDir);
 
       for (const file of files) {
@@ -66,8 +77,8 @@ export async function loadAllPages(): Promise<IngestedPage[]> {
   return pages;
 }
 
-export async function exportForGBrain(pages: IngestedPage[]): Promise<string[]> {
-  const gbrainDir = join(import.meta.dir, "..", "data", "gbrain-export");
+export async function exportForGBrain(pages: IngestedPage[], repoSlug?: string): Promise<string[]> {
+  const gbrainDir = getGbrainDir(repoSlug);
   await mkdir(gbrainDir, { recursive: true });
 
   const exported: string[] = [];

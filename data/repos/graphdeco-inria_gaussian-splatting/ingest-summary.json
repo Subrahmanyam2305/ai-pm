@@ -1,0 +1,12 @@
+{
+  "ingestedAt": "2026-05-16T22:34:11.577Z",
+  "repo": "graphdeco-inria/gaussian-splatting",
+  "counts": {
+    "issues": 1212,
+    "prs": 109,
+    "commits": 200,
+    "contributors": 12,
+    "docs": 1,
+    "total": 1534
+  }
+}
