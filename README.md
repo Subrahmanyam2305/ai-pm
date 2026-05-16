@@ -14,11 +14,50 @@ AI-powered Project Manager that ingests GitHub repositories, builds a knowledge 
 ## Prerequisites
 
 - [Bun](https://bun.sh) v1.1+
+- [GBrain](https://github.com/garrytan/gbrain) (knowledge graph engine)
 - A GitHub personal access token (for repo ingestion)
 - AWS credentials with Bedrock access (for LLM-powered sprint generation)
 - Optional: ZeroEntropy API key (for semantic search/embeddings)
 
 ## Installation
+
+### 1. Install Bun
+
+```bash
+curl -fsSL https://bun.sh/install | bash
+```
+
+After installation, add Bun to your PATH (add to `~/.zshrc` or `~/.bashrc`):
+
+```bash
+export PATH="$HOME/.bun/bin:$PATH"
+```
+
+### 2. Install GBrain
+
+GBrain is the knowledge graph engine that powers the entity/relationship mapping.
+
+```bash
+# Install globally via bun
+bun install -g gbrain
+
+# Verify installation
+gbrain --version
+# Should output: gbrain 0.35.x.x
+```
+
+### 3. Initialize GBrain for the project
+
+```bash
+# From the ai-pm directory, create a local GBrain brain using PGLite (no external DB needed)
+cd ai-pm
+mkdir -p .gbrain-data
+GBRAIN_HOME=$(pwd)/.gbrain-data gbrain init --pglite
+```
+
+This creates a self-contained PGLite database in `.gbrain-data/` — no Postgres server required.
+
+### 4. Clone and install the project
 
 ```bash
 # Clone the repo
@@ -41,21 +80,66 @@ Edit `.env` with your credentials:
 
 ```env
 # GitHub token (needs repo read access)
+# Create at: https://github.com/settings/tokens → "Generate new token (classic)"
+# Required scopes: repo (read)
 GITHUB_TOKEN=ghp_xxxxxxxxxxxx
 
 # AWS Bedrock credentials (for Claude LLM)
+# Get from AWS Console → IAM → Security Credentials
+# Must have bedrock:InvokeModel permission for us.anthropic.claude-opus-4-7
 aws_access_key_id=AKIA...
 aws_secret_access_key=xxxxxxxx
 aws_session_token=xxxxxxxx
 
+# AWS region where Bedrock is available
+AWS_REGION=us-east-1
+
 # Optional: ZeroEntropy for embeddings
 ZEROENTROPY_API_KEY=ze_xxxx
 
-# Default repo to ingest (can also add via UI)
-TARGET_REPO=owner/repo
+# GBrain home directory (absolute path)
+GBRAIN_HOME=/absolute/path/to/ai-pm/.gbrain-data
 ```
 
-**Note:** If your `aws_session_token` contains `+` or `=` characters, the app handles this correctly via manual `.env` parsing.
+**Note:** If your `aws_session_token` contains `+` or `=` characters, the app handles this correctly via manual `.env` parsing (Bun's auto-loader can mangle these).
+
+## Quick Start (end-to-end)
+
+```bash
+# 1. Install prerequisites
+curl -fsSL https://bun.sh/install | bash
+export PATH="$HOME/.bun/bin:$PATH"
+bun install -g gbrain
+
+# 2. Clone and setup
+git clone git@github.com:Subrahmanyam2305/ai-pm.git
+cd ai-pm
+bun install
+cd frontend && bun install && cd ..
+
+# 3. Configure
+cp .env.example .env
+# Edit .env with your GitHub token and AWS credentials
+
+# 4. Initialize GBrain
+mkdir -p .gbrain-data
+GBRAIN_HOME=$(pwd)/.gbrain-data gbrain init --pglite
+
+# 5. Ingest a repo (e.g., garrytan/gbrain)
+bun run scripts/ingest.ts garrytan/gbrain
+
+# 6. Build knowledge graph links
+bun run scripts/inject-links.ts garrytan_gbrain
+
+# 7. Build contributor expertise profiles
+bun run scripts/build-expertise.ts garrytan_gbrain
+
+# 8. Build frontend and start server
+cd frontend && bun run build && cd ..
+bun run server
+
+# Open http://localhost:3456
+```
 
 ## Running
 
@@ -184,3 +268,16 @@ ai-pm/
 | GET | `/api/graph/edges?repo=slug` | Knowledge graph nodes + edges |
 | GET | `/api/graph/node/:slug?repo=slug` | Full node content + metadata |
 | GET | `/api/graph/backlinks/:slug?repo=slug` | Backlinks for a node |
+
+## Troubleshooting
+
+| Problem | Solution |
+|---------|----------|
+| `zsh: command not found: bun` | Add `export PATH="$HOME/.bun/bin:$PATH"` to your `~/.zshrc` and restart terminal |
+| `zsh: command not found: gbrain` | Run `bun install -g gbrain` — the binary lands in `~/.bun/bin/` |
+| GBrain "database not found" | Run `GBRAIN_HOME=$(pwd)/.gbrain-data gbrain init --pglite` from the `ai-pm` directory |
+| Sprint generation hangs/times out | Check your AWS credentials are valid; session tokens expire after 1-12 hours |
+| `.env` parsing issues with `+`/`=` | The app does its own manual `.env` parsing — just ensure no extra quotes around values |
+| Port 3456 already in use | Kill the existing process: `lsof -ti:3456 \| xargs kill -9` |
+| Knowledge graph shows "Loading" forever | Ensure the repo has been fully ingested (check sidebar status shows green) |
+| GitHub API rate limit | Use a token with higher limits, or wait for the rate limit window to reset |
