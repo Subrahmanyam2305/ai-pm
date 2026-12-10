@@ -1,0 +1,25 @@
+---
+title: 'SyntaxError: Missing parentheses'
+type: issue
+tags:
+  - issue
+---
+# SyntaxError: Missing parentheses
+
+**State**: closed | **Labels**: none
+**Author**: SamuDifferent | **Comments**: 0
+
+When trying the sample prompt (or any prompt), i get the following error:
+```
+python3 scripts/txt2img.py --prompt "a photograph of an astronaut riding a horse" --plms
+Traceback (most recent call last):
+  File "scripts/txt2img.py", line 17, in <module>
+    from ldm.util import instantiate_from_config
+  File "/mnt/(UwU*)/.anaconda3/envs/ldm/lib/python3.8/site-packages/ldm.py", line 20
+    print self.face_rec_model_path 
+          ^
+SyntaxError: Missing parentheses in call to 'print'. Did you mean print(self.face_rec_model_path)?
+```
+I'm using Ubuntu 22.04 LTS and anaconda.
+Any idea on what i did wrong?
+

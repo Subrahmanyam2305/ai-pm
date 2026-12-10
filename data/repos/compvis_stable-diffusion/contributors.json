@@ -1,0 +1,83 @@
+[
+  {
+    "login": "lstein",
+    "commitCount": 0,
+    "prCount": 6,
+    "expertise": [],
+    "recentActivity": [
+      "Show model loading stats",
+      "Add initimg to web log",
+      "Fix weblog seed values",
+      "Noreadline on windows",
+      "Fix device naming confusion"
+    ],
+    "areas": {}
+  },
+  {
+    "login": "arcanite24",
+    "commitCount": 0,
+    "prCount": 5,
+    "expertise": [],
+    "recentActivity": [
+      "Controlnet clean",
+      "Arcanite24/controlnet new 10.0.0",
+      "Sdkit test",
+      "10.5.0",
+      "Sdkit test"
+    ],
+    "areas": {}
+  },
+  {
+    "login": "10join",
+    "commitCount": 0,
+    "prCount": 3,
+    "expertise": [],
+    "recentActivity": [
+      "Update txt2img.py",
+      "Update txt2img.py",
+      "Update txt2img.py"
+    ],
+    "areas": {}
+  },
+  {
+    "login": "Rganeshk",
+    "commitCount": 0,
+    "prCount": 3,
+    "expertise": [],
+    "recentActivity": [
+      "Finetune for rope",
+      "implemented rope",
+      "Implementation of rope and alibi"
+    ],
+    "areas": {}
+  },
+  {
+    "login": "patrickvonplaten",
+    "avatar": "https://avatars.githubusercontent.com/u/23423619?v=4",
+    "commitCount": 0,
+    "prCount": 3,
+    "expertise": [
+      "doctor"
+    ],
+    "recentActivity": [
+      "[Safety Checker] Add Safety Checker Module",
+      "Correct timestep for initial noise addition",
+      "Update outdated diffusers example"
+    ],
+    "areas": {
+      "doctor": 1
+    }
+  },
+  {
+    "login": "teytaud",
+    "commitCount": 0,
+    "prCount": 3,
+    "expertise": [],
+    "recentActivity": [
+      "Voronoi",
+      "Voronoi3",
+      "Voronoi3"
+    ],
+    "areas": {}
+  }
+]

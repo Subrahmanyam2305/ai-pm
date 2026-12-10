@@ -24,5 +24,19 @@
       "docs": 1,
       "total": 1534
     }
+  },
+  {
+    "slug": "compvis_stable-diffusion",
+    "repo": "compvis/stable-diffusion",
+    "status": "ready",
+    "ingestedAt": "2026-05-17T03:03:15.301Z",
+    "counts": {
+      "issues": 737,
+      "prs": 161,
+      "commits": 33,
+      "contributors": 7,
+      "docs": 1,
+      "total": 939
+    }
   }
 ]

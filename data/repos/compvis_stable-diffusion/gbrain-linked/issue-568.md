@@ -1,0 +1,14 @@
+---
+title: CUDA OUT MEMORY...but I have enough memoy
+type: issue
+tags:
+  - issue
+---
+# CUDA OUT MEMORY...but I have enough memoy
+
+**State**: open | **Labels**: none
+**Author**: danke1 | **Comments**: 2
+
+![image](https://user-images.githubusercontent.com/79454653/211225111-05106f66-e25d-41f6-8951-dddc2837562d.png)
+
+??

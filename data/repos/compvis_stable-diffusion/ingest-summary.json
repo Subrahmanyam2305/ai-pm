@@ -1,0 +1,12 @@
+{
+  "ingestedAt": "2026-05-17T03:03:14.745Z",
+  "repo": "compvis/stable-diffusion",
+  "counts": {
+    "issues": 737,
+    "prs": 161,
+    "commits": 33,
+    "contributors": 7,
+    "docs": 1,
+    "total": 939
+  }
+}

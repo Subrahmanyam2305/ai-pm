@@ -1,0 +1,254 @@
+{
+  "sprint": {
+    "id": "sprint-1778987109388",
+    "name": "Auto-Generated Sprint",
+    "goal": "Address 0 bugs and deliver 10 features",
+    "tickets": [
+      "feat-issue-377",
+      "feat-issue-326",
+      "feat-issue-266",
+      "feat-issue-104",
+      "feat-issue-384",
+      "feat-issue-155",
+      "feat-issue-252",
+      "feat-issue-343",
+      "feat-issue-161",
+      "feat-issue-130"
+    ],
+    "startDate": "2026-05-17T03:05:09.389Z",
+    "endDate": "2026-05-31T03:05:09.389Z",
+    "generatedAt": "2026-05-17T03:05:09.389Z"
+  },
+  "tickets": [
+    {
+      "id": "feat-issue-377",
+      "title": "Training code for text-2-img model",
+      "description": "# Training code for text-2-img model\n\n**State**: open | **Labels**: none\n**Author**: anime26398 | **Comments**: 3\n\nIs there a training code for the text-2-image model for stable diffusion (all trainin",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "10join",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "Training code for text-2-img model",
+          "url": "https://github.com/CompVis/stable-diffusion/issues/377",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 3 comments.  This ticket addresses a real user-reported need that impacts the project.",
+      "assignmentReasoning": "Assigned to @10join based on their expertise in general development (3 contributions). Recent work includes: \"Update txt2img.py\" and \"Update txt2img.py\".",
+      "agentPrompt": "## Task: Training code for text-2-img model\n\n### Context\n# Training code for text-2-img model\n\n**State**: open | **Labels**: none\n**Author**: anime26398 | **Comments**: 3\n\nIs there a training code for the text-2-image model for stable diffusion (all training steps including pretraining of Autoencoder with KL)? I could only find the inference command in the repo.\r\n\r\nThanks! \n\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/CompVis/stable-diffusion/issues/377\n",
+      "createdAt": "2026-05-17T03:05:09.386Z"
+    },
+    {
+      "id": "feat-issue-326",
+      "title": "What dataset is the auto-encoder pre-trained on?",
+      "description": "# What dataset is the auto-encoder pre-trained on?\n\n**State**: open | **Labels**: none\n**Author**: XavierXiao | **Comments**: 0\n\nHi I am curious if the auto-encoder is also pre-trained on LAION datase",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "patrickvonplaten",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "What dataset is the auto-encoder pre-trained on?",
+          "url": "https://github.com/CompVis/stable-diffusion/issues/326",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 0 comments.  This ticket addresses a real user-reported need that impacts the project.",
+      "assignmentReasoning": "Assigned to @patrickvonplaten based on their expertise in doctor (3 contributions). Recent work includes: \"[Safety Checker] Add Safety Checker Module\" and \"Correct timestep for initial noise addition\".",
+      "agentPrompt": "## Task: What dataset is the auto-encoder pre-trained on?\n\n### Context\n# What dataset is the auto-encoder pre-trained on?\n\n**State**: open | **Labels**: none\n**Author**: XavierXiao | **Comments**: 0\n\nHi I am curious if the auto-encoder is also pre-trained on LAION dataset, or some other datasets?\n\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/CompVis/stable-diffusion/issues/326\n",
+      "createdAt": "2026-05-17T03:05:09.386Z"
+    },
+    {
+      "id": "feat-issue-266",
+      "title": "Translating stable-diffusion to another language",
+      "description": "# Translating stable-diffusion to another language\n\n**State**: open | **Labels**: none\n**Author**: gakowalski | **Comments**: 1\n\nHello, is it possible to introduce support for a language other than En",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "Rganeshk",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "Translating stable-diffusion to another language",
+          "url": "https://github.com/CompVis/stable-diffusion/issues/266",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 1 comments.  This ticket addresses a real user-reported need that impacts the project.",
+      "assignmentReasoning": "Assigned to @Rganeshk based on their expertise in general development (3 contributions). Recent work includes: \"Finetune for rope\" and \"implemented rope\".",
+      "agentPrompt": "## Task: Translating stable-diffusion to another language\n\n### Context\n# Translating stable-diffusion to another language\n\n**State**: open | **Labels**: none\n**Author**: gakowalski | **Comments**: 1\n\nHello, is it possible to introduce support for a language other than English? If so, how could I accomplish this? Is it necessary to retrain on the entire dataset with translated image labels?\n\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/CompVis/stable-diffusion/issues/266\n",
+      "createdAt": "2026-05-17T03:05:09.386Z"
+    },
+    {
+      "id": "feat-issue-104",
+      "title": "im trying to test the ai on my local pc and i cant get it to work",
+      "description": "# im trying to test the ai on my local pc and i cant get it to work\n\n**State**: open | **Labels**: none\n**Author**: EiderFC | **Comments**: 7\n\nim trying to test the ai on my local pc and i cant get it",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "patrickvonplaten",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "im trying to test the ai on my local pc and i cant get it to work",
+          "url": "https://github.com/CompVis/stable-diffusion/issues/104",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 7 comments.  This ticket addresses a real user-reported need that impacts the project.",
+      "assignmentReasoning": "Assigned to @patrickvonplaten based on their expertise in doctor (3 contributions). Recent work includes: \"[Safety Checker] Add Safety Checker Module\" and \"Correct timestep for initial noise addition\".",
+      "agentPrompt": "## Task: im trying to test the ai on my local pc and i cant get it to work\n\n### Context\n# im trying to test the ai on my local pc and i cant get it to work\n\n**State**: open | **Labels**: none\n**Author**: EiderFC | **Comments**: 7\n\nim trying to test the ai on my local pc and i cant get it to work\r\n\r\nE:\\IA-Local\\stable-diffusion-main>set /P id=Enter Prompt And Options :\r\nEnter Prompt And Options : --prompt \"a dog photo\"\r\n\r\nE:\\IA-Local\\stable-diffusion-main>python \"scripts\\txt2img.py\" --ckpt \"model 1.3.ckpt\" --config \"configs\\stable-diffusion\\v1-inference.yaml\" --prompt \"a dog photo\"\r\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/CompVis/stable-diffusion/issues/104\n",
+      "createdAt": "2026-05-17T03:05:09.386Z"
+    },
+    {
+      "id": "feat-issue-384",
+      "title": "Blue or black artifacts in many images",
+      "description": "# Blue or black artifacts in many images\n\n**State**: open | **Labels**: none\n**Author**: Chryseus | **Comments**: 9\n\nWhen generating an image there is a high chance of the appearance of small blue or ",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "Rganeshk",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "Blue or black artifacts in many images",
+          "url": "https://github.com/CompVis/stable-diffusion/issues/384",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 9 comments.  This ticket addresses a real user-reported need that impacts the project.",
+      "assignmentReasoning": "Assigned to @Rganeshk based on their expertise in general development (3 contributions). Recent work includes: \"Finetune for rope\" and \"implemented rope\".",
+      "agentPrompt": "## Task: Blue or black artifacts in many images\n\n### Context\n# Blue or black artifacts in many images\n\n**State**: open | **Labels**: none\n**Author**: Chryseus | **Comments**: 9\n\nWhen generating an image there is a high chance of the appearance of small blue or black blobs, this is mainly noticeable in simpler images such as smooth textures, however it can appear in much more complex images as well, I've noticed this using txt2img, img2img and in-painting.\r\n\r\nI have replicated this problem 100% reliably on a number of different local installations and onli\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/CompVis/stable-diffusion/issues/384\n",
+      "createdAt": "2026-05-17T03:05:09.386Z"
+    },
+    {
+      "id": "feat-issue-155",
+      "title": "For the record",
+      "description": "# For the record\n\n**State**: open | **Labels**: none\n**Author**: kevinrev26 | **Comments**: 0\n\nThe \"never gonna give you up\" is hilarous \r\n\r\n![grid-0011](https://user-images.githubusercontent.com/1238",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "arcanite24",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "For the record",
+          "url": "https://github.com/CompVis/stable-diffusion/issues/155",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 0 comments.  This ticket addresses a real user-reported need that impacts the project.",
+      "assignmentReasoning": "Assigned to @arcanite24 based on their expertise in general development (5 contributions). Recent work includes: \"Controlnet clean\" and \"Arcanite24/controlnet new 10.0.0\".",
+      "agentPrompt": "## Task: For the record\n\n### Context\n# For the record\n\n**State**: open | **Labels**: none\n**Author**: kevinrev26 | **Comments**: 0\n\nThe \"never gonna give you up\" is hilarous \r\n\r\n![grid-0011](https://user-images.githubusercontent.com/12385068/187853694-f2953cbb-51a2-4d16-9752-ec3f86f079a6.png)\r\n\n\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/CompVis/stable-diffusion/issues/155\n",
+      "createdAt": "2026-05-17T03:05:09.388Z"
+    },
+    {
+      "id": "feat-issue-252",
+      "title": "How to obtain cpkt?",
+      "description": "# How to obtain cpkt?\n\n**State**: open | **Labels**: none\n**Author**: Exagram | **Comments**: 2\n\nThe readme file states `After [obtaining the stable-diffusion-v1-*-original weights](https://github.com",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "patrickvonplaten",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "How to obtain cpkt?",
+          "url": "https://github.com/CompVis/stable-diffusion/issues/252",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 2 comments.  This ticket addresses a real user-reported need that impacts the project.",
+      "assignmentReasoning": "Assigned to @patrickvonplaten based on their expertise in doctor (3 contributions). Recent work includes: \"[Safety Checker] Add Safety Checker Module\" and \"Correct timestep for initial noise addition\".",
+      "agentPrompt": "## Task: How to obtain cpkt?\n\n### Context\n# How to obtain cpkt?\n\n**State**: open | **Labels**: none\n**Author**: Exagram | **Comments**: 2\n\nThe readme file states `After [obtaining the stable-diffusion-v1-*-original weights](https://github.com/CompVis/stable-diffusion#weights), link them` but the many links redirect to a Hugging Face website which don't provide .cpkt links. The only option I see is to download training images which totals to an insane disk space i.e. 50 Tb!\r\n\r\nCurious, am I able to proceed with my desktop computer?\n\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/CompVis/stable-diffusion/issues/252\n",
+      "createdAt": "2026-05-17T03:05:09.388Z"
+    },
+    {
+      "id": "feat-issue-343",
+      "title": "correct configuration for sd-v1-4.ckpt",
+      "description": "# correct configuration for sd-v1-4.ckpt\n\n**State**: open | **Labels**: none\n**Author**: alemNative | **Comments**: 3\n\nhey guys what i must setup to run everything smooth on my mac (intel)?\r\n\r\ni insta",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "arcanite24",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "correct configuration for sd-v1-4.ckpt",
+          "url": "https://github.com/CompVis/stable-diffusion/issues/343",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 3 comments.  This ticket addresses a real user-reported need that impacts the project.",
+      "assignmentReasoning": "Assigned to @arcanite24 based on their expertise in general development (5 contributions). Recent work includes: \"Controlnet clean\" and \"Arcanite24/controlnet new 10.0.0\".",
+      "agentPrompt": "## Task: correct configuration for sd-v1-4.ckpt\n\n### Context\n# correct configuration for sd-v1-4.ckpt\n\n**State**: open | **Labels**: none\n**Author**: alemNative | **Comments**: 3\n\nhey guys what i must setup to run everything smooth on my mac (intel)?\r\n\r\ni install it like described and link aloso the model correct but i get few time this outtput if i wanna generate something:\r\n\r\nsize mismatch for text_model.final_layer_norm.bias: copying a param with shape torch.Size([768]) from checkpoint, the shape in current model is torch.Size([512]).\r\n\r\nwhere i must s\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/CompVis/stable-diffusion/issues/343\n",
+      "createdAt": "2026-05-17T03:05:09.388Z"
+    },
+    {
+      "id": "feat-issue-161",
+      "title": "RuntimeError: Found no NVIDIA driver on your system.",
+      "description": "# RuntimeError: Found no NVIDIA driver on your system.\n\n**State**: open | **Labels**: none\n**Author**: ThreeTwoBravo | **Comments**: 4\n\nRunning stable diffusion locally with Ubuntu1804/WSL2 on windows",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "Rganeshk",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "RuntimeError: Found no NVIDIA driver on your system.",
+          "url": "https://github.com/CompVis/stable-diffusion/issues/161",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 4 comments.  This ticket addresses a real user-reported need that impacts the project.",
+      "assignmentReasoning": "Assigned to @Rganeshk based on their expertise in general development (3 contributions). Recent work includes: \"Finetune for rope\" and \"implemented rope\".",
+      "agentPrompt": "## Task: RuntimeError: Found no NVIDIA driver on your system.\n\n### Context\n# RuntimeError: Found no NVIDIA driver on your system.\n\n**State**: open | **Labels**: none\n**Author**: ThreeTwoBravo | **Comments**: 4\n\nRunning stable diffusion locally with Ubuntu1804/WSL2 on windows 10 21H2 (19044.1288). Have a RTX3090 with latest drives installed.\r\n\r\nWhen I run a prompt is starts downloading:\r\n![image](https://user-images.githubusercontent.com/50957740/188022253-bbf9902a-8d55-49b0-824d-a1762a1d5c57.png)\r\n\r\n\r\nIt then stops with RuntimeError: Found no NVIDIA driver on your syst\n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/CompVis/stable-diffusion/issues/161\n",
+      "createdAt": "2026-05-17T03:05:09.388Z"
+    },
+    {
+      "id": "feat-issue-130",
+      "title": "Call to print error",
+      "description": "# Call to print error\n\n**State**: open | **Labels**: none\n**Author**: Zondakage | **Comments**: 3\n\nAny ideas on how to fix this?\r\n\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\KageStudio\\stab",
+      "type": "feature",
+      "priority": "medium",
+      "status": "backlog",
+      "assignee": "lstein",
+      "labels": [],
+      "storyPoints": 5,
+      "sources": [
+        {
+          "type": "issue",
+          "title": "Call to print error",
+          "url": "https://github.com/CompVis/stable-diffusion/issues/130",
+          "relevance": 1
+        }
+      ],
+      "reasoning": "Open issue with 3 comments.  This ticket addresses a real user-reported need that impacts the project.",
+      "assignmentReasoning": "Assigned to @lstein based on their expertise in general development (6 contributions). Recent work includes: \"Show model loading stats\" and \"Add initimg to web log\".",
+      "agentPrompt": "## Task: Call to print error\n\n### Context\n# Call to print error\n\n**State**: open | **Labels**: none\n**Author**: Zondakage | **Comments**: 3\n\nAny ideas on how to fix this?\r\n\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\KageStudio\\stable-diffusion\\scripts\\txt2img.py\", line 17, in <module>\r\n    from ldm.util import instantiate_from_config\r\n  File \"C:\\Users\\KageStudio\\AppData\\Roaming\\Python\\Python39\\site-packages\\ldm.py\", line 20\r\n    print self.face_rec_model_path\r\n          ^\r\nSyntaxError: Missing parentheses in call to 'print'. \n\n### Requirements\n- Implement a solution for the issue described above\n- Follow existing code patterns and conventions\n- Add appropriate tests\n- Update documentation if needed\n\n### Source\nIssue: https://github.com/CompVis/stable-diffusion/issues/130\n",
+      "createdAt": "2026-05-17T03:05:09.388Z"
+    }
+  ]
+}
